@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+
+<html lang="en" data-bs-theme="dark">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>LoRa Tracker Software &minus; 9W2HQH v1.0</title>
+        <link rel="stylesheet" href="/bootstrap.css" />
+        <link rel="stylesheet" href="/style.css" />
+        <link rel="icon" href="/favicon.png" type="image/x-icon">
+    <script>(function(){try{var t=localStorage.getItem("trackerTheme");if(!t)t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";var r=document.documentElement;if(t==="night"){r.setAttribute("data-bs-theme","dark");r.setAttribute("data-variant","night");}else{r.setAttribute("data-bs-theme",t);}}catch(e){}})();</script>
+<style>
+:root,[data-bs-theme="dark"]{--msh-bg:#121417;--msh-panel:#1c2025;--msh-panel-2:#22272e;--msh-border:#2c333b;--msh-accent:#e23b3b;--msh-accent-soft:rgba(226,59,59,.14);--msh-text-dim:#8b949e;--msh-text:#e6edf3;}
+[data-bs-theme="light"]{--msh-bg:#fbfcfd;--msh-panel:#fff;--msh-panel-2:#eef1f4;--msh-border:#dde3e9;--msh-accent:#cc2b2b;--msh-accent-soft:rgba(204,43,43,.10);--msh-text-dim:#5b6671;--msh-text:#1c2127;}
+[data-variant="night"]{--msh-bg:#000;--msh-panel:#0d0303;--msh-panel-2:#180707;--msh-border:#3a1111;--msh-accent:#ff4242;--msh-accent-soft:rgba(255,66,66,.16);--msh-text-dim:#9c4d4d;--msh-text:#ff6b6b;}
+[data-variant="night"] .app-topbar{background:#8a1717;}
+[data-variant="night"] .app-topbar .brand{color:#000;}
+[data-variant="night"] .btn-icon{color:#000;border-color:rgba(0,0,0,.4);}
+[data-variant="night"] .btn-icon:hover{background:rgba(0,0,0,.18);color:#000;}
+[data-variant="night"] .btn-save{background:#000;border-color:#000;color:#ff6b6b;}
+[data-variant="night"] .btn-save:hover{background:#1a0000;color:#ff8a8a;}
+body{background:var(--msh-bg);color:var(--msh-text);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
+.app-topbar{background:#b21d1d;border-bottom:1px solid rgba(0,0,0,.25);height:56px;z-index:1030;}
+.app-topbar .brand{font-weight:600;color:#fff;font-size:1.1rem;}
+.btn-icon{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;display:inline-flex;align-items:center;}
+.btn-icon:hover{background:rgba(255,255,255,.15);color:#fff;}
+.btn-save{background:#fff;border:1px solid #fff;color:#b21d1d;font-weight:600;}
+.btn-save:hover{background:#f0eaea;color:#b21d1d;}
+.app-shell{display:flex;min-height:calc(100vh - 56px);}
+.app-sidebar{width:250px;background:var(--msh-panel);border-right:1px solid var(--msh-border);padding:16px 12px;flex-shrink:0;}
+.app-main{flex:1;padding:20px 26px;width:100%;}
+.nav-group-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--msh-text-dim);padding:8px 12px 4px;}
+.side-link{display:flex;align-items:center;gap:11px;width:100%;padding:9px 12px;border-radius:8px;color:var(--msh-text);text-decoration:none;font-size:.92rem;border:none;background:transparent;text-align:left;transition:background .12s;}
+.side-link:hover{background:var(--msh-panel-2);color:var(--msh-text);}
+.side-link.active{background:var(--msh-accent-soft);color:var(--msh-accent);font-weight:600;}
+.side-ico{width:20px;display:inline-flex;justify-content:center;color:var(--msh-text-dim);}
+.side-link.active .side-ico,.side-link.active .side-ico svg{color:var(--msh-accent);fill:var(--msh-accent);}
+.side-sep{height:1px;background:var(--msh-border);margin:12px 6px;}
+.side-ota{border:1px solid var(--msh-border);margin-top:6px;font-weight:600;}
+.side-ota:hover{border-color:var(--msh-accent);color:var(--msh-accent);}
+.panel-section{display:none;}
+.panel-section.active{display:block;}
+.app-main .row.my-5{background:var(--msh-panel);border:1px solid var(--msh-border);border-radius:14px;padding:22px 24px;margin:0 0 18px 0!important;overflow-wrap:anywhere;}
+.app-main .row.my-5 .col-lg-3{padding-right:22px;}
+.app-main h5{font-size:1.02rem;font-weight:600;margin-bottom:10px;}
+.app-main h5 svg{color:var(--msh-accent);}
+.app-main small{color:var(--msh-text-dim);}
+.about-card{background:var(--msh-panel);border:1px solid var(--msh-border);border-radius:14px;padding:26px 30px;overflow-wrap:anywhere;word-break:break-word;}
+.about-card a{color:var(--msh-accent);}
+.about-card img{background:#fff;padding:6px 12px;border-radius:8px;margin:6px 8px 0 0;vertical-align:middle;}
+#buildInfo{font-family:monospace;color:var(--msh-text-dim);}
+.form-control,.form-select{background-color:var(--msh-bg);border-color:var(--msh-border);color:var(--msh-text);}
+.form-control:focus,.form-select:focus{background-color:var(--msh-bg);color:var(--msh-text);border-color:var(--msh-accent);box-shadow:0 0 0 .18rem var(--msh-accent-soft);}
+.form-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23e23b3b' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .75rem center;background-size:15px 12px;padding-right:2.25rem;}
+.form-check-input:checked{background-color:var(--msh-accent);border-color:var(--msh-accent);}
+.input-group-text{background:var(--msh-panel-2);border-color:var(--msh-border);color:var(--msh-text-dim);}
+@media(max-width:768px){.app-sidebar{width:60px;padding:12px 6px;}.side-link .label,.nav-group-label{display:none;}.app-main{padding:14px;}}
+</style>
+</head>
+    <body>
+        <input type="file" accept="text/json,.json" style="display: none" />
+        <form autocomplete="off" action="/configuration.json" method="POST">
+<div class="app-topbar d-flex align-items-center px-3 sticky-top">
+  <span class="brand">9W2HQH Firmware v1.0 --&gt; LoRa APRS Tracker</span>
+  <div class="ms-auto d-flex align-items-center gap-2">
+    <button class="btn btn-sm btn-icon" type="button" id="themeToggle" title="Toggle light/dark"></button>
+    <button class="btn btn-sm btn-save" type="submit">Save</button>
+  </div>
+</div>
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <div class="nav-group-label">Configuration</div>
+<button class="side-link active" type="button" data-target="sec-beaconing"><span class="side-ico"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855H.766l-.452.18a.5.5 0 0 0-.082.887l.41.26.001.002 4.995 3.178 3.178 4.995.002.002.26.41a.5.5 0 0 0 .886-.083zm-1.833 1.89L6.637 10.07l-.215-.338a.5.5 0 0 0-.154-.154l-.338-.215 7.494-7.494 1.178-.471z"/></svg></span><span class="label">Beaconing</span></button>
+<button class="side-link" type="button" data-target="sec-station"><span class="side-ico"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16" > <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" /> <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1" /> </svg></span><span class="label">Station</span></button>
+<button class="side-link" type="button" data-target="sec-lora"><span class="side-ico"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-broadcast" viewBox="0 0 16 16" > <path d="M3.05 3.05a7 7 0 0 0 0 9.9.5.5 0 0 1-.707.707 8 8 0 0 1 0-11.314.5.5 0 0 1 .707.707m2.122 2.122a4 4 0 0 0 0 5.656.5.5 0 1 1-.708.708 5 5 0 0 1 0-7.072.5.5 0 0 1 .708.708m5.656-.708a.5.5 0 0 1 .708 0 5 5 0 0 1 0 7.072.5.5 0 1 1-.708-.708 4 4 0 0 0 0-5.656.5.5 0 0 1 0-.708m2.122-2.12a.5.5 0 0 1 .707 0 8 8 0 0 1 0 11.313.5.5 0 0 1-.707-.707 7 7 0 0 0 0-9.9.5.5 0 0 1 0-.707zM10 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0" /> </svg></span><span class="label">LoRa</span></button>
+<button class="side-link" type="button" data-target="sec-connectivity"><span class="side-ico"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-router-fill" viewBox="0 0 16 16" > <path d="M5.525 3.025a3.5 3.5 0 0 1 4.95 0 .5.5 0 1 0 .707-.707 4.5 4.5 0 0 0-6.364 0 .5.5 0 0 0 .707.707" /> <path d="M6.94 4.44a1.5 1.5 0 0 1 2.12 0 .5.5 0 0 0 .708-.708 2.5 2.5 0 0 0-3.536 0 .5.5 0 0 0 .707.707Z" /> <path d="M2.974 2.342a.5.5 0 1 0-.948.316L3.806 8H1.5A1.5 1.5 0 0 0 0 9.5v2A1.5 1.5 0 0 0 1.5 13H2a.5.5 0 0 0 .5.5h2A.5.5 0 0 0 5 13h6a.5.5 0 0 0 .5.5h2a.5.5 0 0 0 .5-.5h.5a1.5 1.5 0 0 0 1.5-1.5v-2A1.5 1.5 0 0 0 14.5 8h-2.306l1.78-5.342a.5.5 0 1 0-.948-.316L11.14 8H4.86zM2.5 11a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1m4.5-.5a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0m2.5.5a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1m1.5-.5a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0m2 0a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0" /> <path d="M8.5 5.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0" /> </svg></span><span class="label">Connectivity</span></button>
+<button class="side-link" type="button" data-target="sec-hardware"><span class="side-ico"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-tv-fill" viewBox="0 0 16 16" > <path d="M2.5 13.5A.5.5 0 0 1 3 13h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5M2 2h12s2 0 2 2v6s0 2-2 2H2s-2 0-2-2V4s0-2 2-2" /> </svg></span><span class="label">Hardware</span></button>
+<button class="side-link" type="button" data-target="sec-telemetry"><span class="side-ico"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M6 2a.5.5 0 0 1 .47.33L10 12.036l1.53-4.208A.5.5 0 0 1 12 7.5h3.5a.5.5 0 0 1 0 1h-3.15l-1.88 5.17a.5.5 0 0 1-.94 0L6 3.964 4.47 8.171A.5.5 0 0 1 4 8.5H.5a.5.5 0 0 1 0-1h3.15l1.88-5.17A.5.5 0 0 1 6 2"/></svg></span><span class="label">Telemetry</span></button>
+<button class="side-link" type="button" data-target="sec-administration"><span class="side-ico"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z"/></svg></span><span class="label">Administration</span></button>
+<button class="side-link" type="button" data-target="sec-about"><span class="side-ico"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2"/></svg></span><span class="label">About / Info</span></button>
+  </aside>
+  <main class="app-main">
+    <div id="configuration">
+<section class="panel-section active" id="sec-beaconing">
+                        <div class="row my-5 d-flex align-items-top">
+                            <div class="col-lg-3 col-sm-12">
+                                <h5>
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="20"
+                                        height="20"
+                                        fill="currentColor"
+                                        class="bi bi-broadcast-pin"
+                                        viewBox="0 0 16 16"
+                                    >
+                                        <path
+                                            d="M3.05 3.05a7 7 0 0 0 0 9.9.5.5 0 0 1-.707.707 8 8 0 0 1 0-11.314.5.5 0 0 1 .707.707m2.122 2.122a4 4 0 0 0 0 5.656.5.5 0 1 1-.708.708 5 5 0 0 1 0-7.072.5.5 0 0 1 .708.708m5.656-.708a.5.5 0 0 1 .708 0 5 5 0 0 1 0 7.072.5.5 0 1 1-.708-.708 4 4 0 0 0 0-5.656.5.5 0 0 1 0-.708m2.122-2.12a.5.5 0 0 1 .707 0 8 8 0 0 1 0 11.313.5.5 0 0 1-.707-.707 7 7 0 0 0 0-9.9.5.5 0 0 1 0-.707zM6 8a2 2 0 1 1 2.5 1.937V15.5a.5.5 0 0 1-1 0V9.937A2 2 0 0 1 6 8"
+                                        />
+                                    </svg>
+                                    Beacons
+                                </h5>
+                                <small>Add your personal configuration for each Callsign of Tracker Station.</small>
+                            </div>
+                            <div 
+                                id="beacon-settings" 
+                                class="list-beacon col-9">
+                            </div>
+                        </div>
+
+<div class="row my-5 d-flex align-items-top">
+                            <div class="col-lg-3 col-sm-12">
+                                <h5>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855H.766l-.452.18a.5.5 0 0 0-.082.887l.41.26.001.002 4.995 3.178 3.178 4.995.002.002.26.41a.5.5 0 0 0 .886-.083zm-1.833 1.89L6.637 10.07l-.215-.338a.5.5 0 0 0-.154-.154l-.338-.215 7.494-7.494 1.178-.471z"/></svg>
+                                    Beaconing
+                                </h5>
+                                <small>Path and timing used to send the GPS beacons.</small>
+                            </div>
+                            <div class="col-lg-9 col-sm-12">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label
+                                            for="path"
+                                            class="form-label"
+                                            >Path</label
+                                        >
+                                        <div class="input-group">
+                                            <input
+                                                type="text"
+                                                name="path"
+                                                id="path"
+                                                class="form-control"
+                                                value="WIDE1-1"                                                
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <label
+                                            for="sendCommentAfterXBeacons"
+                                            class="form-label"
+                                            >Send Comment After X Beacons</label
+                                        >
+                                        <div class="input-group">
+                                            <input
+                                                type="number"
+                                                name="sendCommentAfterXBeacons"
+                                                id="sendCommentAfterXBeacons"
+                                                required
+                                                class="form-control"
+                                                placeholder="10"
+                                                value="10"
+                                                step="1"
+                                                min="0"
+                                            />
+                                            <span class="input-group-text"
+                                                >GPS Beacons</span
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-6">
+                                        <label
+                                            for="nonSmartBeaconRate"
+                                            class="form-label"
+                                            >Fixed Beacon Rate</label
+                                        >
+                                        <div class="input-group">
+                                            <input
+                                                type="number"
+                                                name="nonSmartBeaconRate"
+                                                id="nonSmartBeaconRate"
+                                                required
+                                                class="form-control"
+                                                placeholder="15"
+                                                value="15"
+                                                step="1"
+                                                min="5"
+                                            />
+                                            <span class="input-group-text"
+                                                >minutes</span
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <label
+                                            for="standingUpdateTime"
+                                            class="form-label"
+                                            >Standing Update Time</label
+                                        >
+                                        <div class="input-group">
+                                            <input
+                                                type="number"
+                                                name="standingUpdateTime"
+                                                id="standingUpdateTime"
+                                                required
+                                                class="form-control"
+                                                placeholder="15"
+                                                value="15"
+                                                step="1"
+                                                min="15"
+                                            />
+                                            <span class="input-group-text"
+                                                >minutes</span
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+</section>
+<section class="panel-section" id="sec-station">
+<div class="row my-5 d-flex align-items-top">
+                            <div class="col-lg-3 col-sm-12">
+                                <h5>
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="20"
+                                        height="20"
+                                        fill="currentColor"
+                                        class="bi bi-tv-fill"
+                                        viewBox="0 0 16 16"
+                                    >
+                                        <path
+                                            d="M2.5 13.5A.5.5 0 0 1 3 13h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5M2 2h12s2 0 2 2v6s0 2-2 2H2s-2 0-2-2V4s0-2 2-2"
+                                        />
+                                    </svg>
+                                    Station Config
+                                </h5>
+                                <small>Additional station configuration.</small>
+                            </div>
+                            <div class="col-lg-9 col-sm-12">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label
+                                            for="email"
+                                            class="form-label"
+                                            >Email<small> (to send GPS position)</small> </label
+                                        >
+                                        <div class="input-group">
+                                            <input
+                                                type="text"
+                                                name="email"
+                                                id="email"
+                                                class="form-control"
+                                                value=""
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <label
+                                            for="rememberStationTime"
+                                            class="form-label"
+                                            >Remember Station Time</label
+                                        >
+                                        <div class="input-group">
+                                            <input
+                                                type="number"
+                                                name="rememberStationTime"
+                                                id="rememberStationTime"
+                                                class="form-control"
+                                                placeholder="30"
+                                                value="30"
+                                                step="5"
+                                                min="15"
+                                            />
+                                            <span class="input-group-text"
+                                                >minutes</span
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-12">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="sendAltitude"
+                                                id="sendAltitude"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="sendAltitude"
+                                                class="form-label"
+                                                >Send Encoded Altitude<small> (Instead of Encoded Velocity+Course)</small></label
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="disableGPS"
+                                                id="disableGPS"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="disableGPS"
+                                                class="form-label"
+                                                >Disable GPS<small> (For non moving Stations/TNC)</small></label
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="simplifiedTrackerMode"
+                                                id="simplifiedTrackerMode"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="simplifiedTrackerMode"
+                                                class="form-label"
+                                                >Simplified Tracker Mode<small> (Disables Buttons + Menu and only sends GPS Beacon)</small></label
+                                            >
+                                        </div>  
+                                    </div>                                    
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row my-5 d-flex align-items-top">
+                            <div class="col-lg-3 col-sm-12">
+                                <h5>
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="20"
+                                        height="20"
+                                        fill="currentColor"
+                                        class="bi bi-router-fill"
+                                        viewBox="0 0 16 16"
+                                    >
+                                        <path
+                                            d="M5.525 3.025a3.5 3.5 0 0 1 4.95 0 .5.5 0 1 0 .707-.707 4.5 4.5 0 0 0-6.364 0 .5.5 0 0 0 .707.707"
+                                        />
+                                        <path
+                                            d="M6.94 4.44a1.5 1.5 0 0 1 2.12 0 .5.5 0 0 0 .708-.708 2.5 2.5 0 0 0-3.536 0 .5.5 0 0 0 .707.707Z"
+                                        />
+                                        <path
+                                            d="M2.974 2.342a.5.5 0 1 0-.948.316L3.806 8H1.5A1.5 1.5 0 0 0 0 9.5v2A1.5 1.5 0 0 0 1.5 13H2a.5.5 0 0 0 .5.5h2A.5.5 0 0 0 5 13h6a.5.5 0 0 0 .5.5h2a.5.5 0 0 0 .5-.5h.5a1.5 1.5 0 0 0 1.5-1.5v-2A1.5 1.5 0 0 0 14.5 8h-2.306l1.78-5.342a.5.5 0 1 0-.948-.316L11.14 8H4.86zM2.5 11a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1m4.5-.5a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0m2.5.5a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1m1.5-.5a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0m2 0a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0"
+                                        />
+                                        <path
+                                            d="M8.5 5.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0"
+                                        />
+                                    </svg>
+                                    Winlink
+                                </h5>
+                                <small
+                                    >Add your password to access Winlink.</small
+                                >
+                            </div>
+                            <div class="col-lg-9 col-sm-12">
+                                <div class="col-6">
+                                    <label 
+                                        for="winlink.password" 
+                                        class="form-label"
+                                        >Password</label>
+                                    <input
+                                        type="password"
+                                        name="winlink.password"
+                                        id="winlink.password"
+                                        class="form-control"
+                                        placeholder="ABCDEF"
+                                        value="ABCDEF"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+</section>
+<section class="panel-section" id="sec-lora">
+                        <div class="row my-5 d-flex align-items-top">
+                            <div class="col-lg-3 col-sm-12">
+                                <h5>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-broadcast" viewBox="0 0 16 16" > <path d="M3.05 3.05a7 7 0 0 0 0 9.9.5.5 0 0 1-.707.707 8 8 0 0 1 0-11.314.5.5 0 0 1 .707.707m2.122 2.122a4 4 0 0 0 0 5.656.5.5 0 1 1-.708.708 5 5 0 0 1 0-7.072.5.5 0 0 1 .708.708m5.656-.708a.5.5 0 0 1 .708 0 5 5 0 0 1 0 7.072.5.5 0 1 1-.708-.708 4 4 0 0 0 0-5.656.5.5 0 0 1 0-.708m2.122-2.12a.5.5 0 0 1 .707 0 8 8 0 0 1 0 11.313.5.5 0 0 1-.707-.707 7 7 0 0 0 0-9.9.5.5 0 0 1 0-.707zM10 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0" /> </svg>
+                                    LoRa
+                                </h5>
+                                <small>Remember to match your boards posible Frequencies, SF, CR4.<br>Power: SX127X Max 20dBm / SX126X Max 22dBm.</small>
+                            </div>
+                            <div class="col-9">
+                                <div
+                                    id="lora-settings"
+                                    class="list-lora">
+                                </div>
+                                <div class="form-check form-switch mt-3">
+                                    <input
+                                        type="checkbox"
+                                        name="cadActive"
+                                        id="cadActive"
+                                        class="form-check-input"
+                                    />
+                                    <label
+                                        for="cadActive"
+                                        class="form-label"
+                                        >Channel Activity Detection (CAD)<small> (Listen before transmitting to avoid collisions)</small></label
+                                    >
+                                </div>
+                            </div>
+                        </div>
+</section>
+<section class="panel-section" id="sec-connectivity">
+                        <div class="row my-5 d-flex align-items-top">   
+                            <div class="col-lg-3 col-sm-12">
+                                <h5>
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="20"
+                                        height="20"
+                                        fill="currentColor"
+                                        class="bi bi-file-earmark-text-fill"
+                                        viewBox="0 0 16 16"
+                                    >
+                                        <path
+                                            d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0M9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1M4.5 9a.5.5 0 0 1 0-1h7a.5.5 0 0 1 0 1zM4 10.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m.5 2.5a.5.5 0 0 1 0-1h4a.5.5 0 0 1 0 1z"
+                                        />
+                                    </svg>
+                                    Bluetooth
+                                </h5>
+                                <small
+                                    >BT Classic or BLE Configuration.</small
+                                >
+                            </div>
+                            <div class="col-lg-9 col-sm-12">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="bluetooth.active"
+                                                id="bluetooth.active"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="bluetooth.active"
+                                                class="form-label"
+                                                >Enable Bluetooth</label
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <label 
+                                            for="bluetooth.deviceName" 
+                                            class="form-label"
+                                            >Bluetooth Device Name</label>
+                                        <input
+                                            name="bluetooth.deviceName"
+                                            id="bluetooth.deviceName"
+                                            required
+                                            class="form-control"
+                                            placeholder="LoRaTracker"
+                                            value="LoRaTracker"
+                                        />
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-6">
+                                        <label
+                                            for="bluetooth.useBLE"
+                                            class="form-label"
+                                            >Bluetooth Type</label
+                                        >
+                                        <select
+                                            name="bluetooth.useBLE"
+                                            id="bluetooth.useBLE"
+                                            class="form-select"
+                                        >
+                                            <option value="1">BLE</option>
+                                            <option value="0">BT Classic</option>
+                                        </select>
+                                        <small>BT Classic is only available on boards that support it, otherwise BLE is always used.</small>
+                                    </div>
+                                    <div class="col-6">
+                                        <label
+                                            for="bluetooth.useKISS"
+                                            class="form-label"
+                                            >Protocol</label
+                                        >
+                                        <select
+                                            name="bluetooth.useKISS"
+                                            id="bluetooth.useKISS"
+                                            class="form-select"
+                                        >
+                                            <option value="1">KISS</option>
+                                            <option value="0">TNC2</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-12">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="bluetooth.sendNMEA"
+                                                id="bluetooth.sendNMEA"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="bluetooth.sendNMEA"
+                                                class="form-label"
+                                                >Send GPS NMEA sentences</label
+                                            >
+                                        </div>
+                                        <small>Forwards the raw NMEA sentences from the GPS to the phone as they arrive, in the same Bluetooth stream as the APRS packets. Enable only if the app on the phone uses (or ignores) NMEA data.</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row my-5 d-flex align-items-top">
+                            <div class="col-lg-3 col-sm-12">
+                                <h5>
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="20"
+                                        height="20"
+                                        fill="currentColor"
+                                        class="bi bi-router-fill"
+                                        viewBox="0 0 16 16"
+                                    >
+                                        <path
+                                            d="M5.525 3.025a3.5 3.5 0 0 1 4.95 0 .5.5 0 1 0 .707-.707 4.5 4.5 0 0 0-6.364 0 .5.5 0 0 0 .707.707"
+                                        />
+                                        <path
+                                            d="M6.94 4.44a1.5 1.5 0 0 1 2.12 0 .5.5 0 0 0 .708-.708 2.5 2.5 0 0 0-3.536 0 .5.5 0 0 0 .707.707Z"
+                                        />
+                                        <path
+                                            d="M2.974 2.342a.5.5 0 1 0-.948.316L3.806 8H1.5A1.5 1.5 0 0 0 0 9.5v2A1.5 1.5 0 0 0 1.5 13H2a.5.5 0 0 0 .5.5h2A.5.5 0 0 0 5 13h6a.5.5 0 0 0 .5.5h2a.5.5 0 0 0 .5-.5h.5a1.5 1.5 0 0 0 1.5-1.5v-2A1.5 1.5 0 0 0 14.5 8h-2.306l1.78-5.342a.5.5 0 1 0-.948-.316L11.14 8H4.86zM2.5 11a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1m4.5-.5a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0m2.5.5a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1m1.5-.5a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0m2 0a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0"
+                                        />
+                                        <path
+                                            d="M8.5 5.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0"
+                                        />
+                                    </svg>
+                                    WiFi AP
+                                </h5>
+                                <small
+                                    >Add your password to access WiFi AP.</small
+                                >
+                            </div>
+                            <div class="col-lg-9 col-sm-12">
+                                <div class="col-6">
+                                    <label 
+                                        for="wifiAP.password" 
+                                        class="form-label"
+                                        >Password</label>
+                                    <input
+                                        type="password"
+                                        name="wifiAP.password"
+                                        id="wifiAP.password"
+                                        class="form-control"
+                                        placeholder="1234567890"
+                                        value="1234567890"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+</section>
+<section class="panel-section" id="sec-hardware">
+                        <div class="row my-5 d-flex align-items-top">
+                            <div class="col-lg-3 col-sm-12">
+                                <h5>
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="20"
+                                        height="20"
+                                        fill="currentColor"
+                                        class="bi bi-tv-fill"
+                                        viewBox="0 0 16 16"
+                                    >
+                                        <path
+                                            d="M2.5 13.5A.5.5 0 0 1 3 13h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5M2 2h12s2 0 2 2v6s0 2-2 2H2s-2 0-2-2V4s0-2 2-2"
+                                        />
+                                    </svg>
+                                    Display
+                                </h5>
+                                <small>Screen configuration.</small>
+                            </div>
+                            <div class="col-lg-9 col-sm-12">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="display.ecoMode"
+                                                id="display.ecoMode"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="display.ecoMode"
+                                                class="form-label"
+                                                >Enable Display EcoMode</label
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="display.turn180"
+                                                id="display.turn180"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="display.turn180"
+                                                class="form-label"
+                                                >Turn 180º</label
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mt-1">
+                                    <div class="col-6">
+                                        <label
+                                            for="display.timeout"
+                                            class="form-label"
+                                            >Display Timeout (for EcoMode)</label
+                                        >
+                                        <div class="input-group">
+                                            <input
+                                                type="text"
+                                                name="display.timeout"
+                                                id="display.timeout"
+                                                value="4"
+                                                class="form-control"
+                                            />
+                                            <span class="input-group-text"
+                                                >seconds</span
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="display.showSymbol"
+                                                id="display.showSymbol"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="display.showSymbol"
+                                                class="form-label"
+                                                >Show Symbol Drawing on Screen</label
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row my-5 d-flex align-items-top">
+                            <div class="col-lg-3 col-sm-12">
+                                <h5>
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="20"
+                                        height="20"
+                                        fill="currentColor"
+                                        class="bi bi-database-fill"
+                                        viewBox="0 0 16 16"
+                                    >
+                                        <path
+                                            d="M3.904 1.777C4.978 1.289 6.427 1 8 1s3.022.289 4.096.777C13.125 2.245 14 2.993 14 4s-.875 1.755-1.904 2.223C11.022 6.711 9.573 7 8 7s-3.022-.289-4.096-.777C2.875 5.755 2 5.007 2 4s.875-1.755 1.904-2.223"
+                                        />
+                                        <path
+                                            d="M2 6.161V7c0 1.007.875 1.755 1.904 2.223C4.978 9.71 6.427 10 8 10s3.022-.289 4.096-.777C13.125 8.755 14 8.007 14 7v-.839c-.457.432-1.004.751-1.49.972C11.278 7.693 9.682 8 8 8s-3.278-.307-4.51-.867c-.486-.22-1.033-.54-1.49-.972"
+                                        />
+                                        <path
+                                            d="M2 9.161V10c0 1.007.875 1.755 1.904 2.223C4.978 12.711 6.427 13 8 13s3.022-.289 4.096-.777C13.125 11.755 14 11.007 14 10v-.839c-.457.432-1.004.751-1.49.972-1.232.56-2.828.867-4.51.867s-3.278-.307-4.51-.867c-.486-.22-1.033-.54-1.49-.972"
+                                        />
+                                        <path
+                                            d="M2 12.161V13c0 1.007.875 1.755 1.904 2.223C4.978 15.711 6.427 16 8 16s3.022-.289 4.096-.777C13.125 14.755 14 14.007 14 13v-.839c-.457.432-1.004.751-1.49.972-1.232.56-2.828.867-4.51.867s-3.278-.307-4.51-.867c-.486-.22-1.033-.54-1.49-.972"
+                                        />
+                                    </svg>
+                                    Battery
+                                </h5>
+                                <small
+                                    >BATTERY Information on GPS Beacon Configuration</small
+                                >
+                            </div>
+                            <div class="col-lg-9 col-sm-12">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="battery.sendVoltage"
+                                                id="battery.sendVoltage"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="battery.sendVoltage"
+                                                class="form-label"
+                                                >Send Voltage in GPS Beacon</label
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="battery.voltageAsTelemetry"
+                                                id="battery.voltageAsTelemetry"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="battery.voltageAsTelemetry"
+                                                class="form-label"
+                                                >Send as Encoded Telemetry</label
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="battery.sendVoltageAlways"
+                                                id="battery.sendVoltageAlways"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="battery.sendVoltageAlways"
+                                                class="form-label"
+                                                >Force Sending Voltage Info on every GPS Beacon</label
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-12">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="battery.monitorVoltage"
+                                                id="battery.monitorVoltage"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="battery.monitorVoltage"
+                                                class="form-label"
+                                                >Monitor Battery Voltage and power-off/sleep if low</label
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <label
+                                            for="battery.sleepVoltage"
+                                            class="form-label"
+                                            >Voltage power-off/sleep<small> (per cell, T-Beam 1W has 2 cells)</small></label
+                                        >                                    
+                                        <div class="input-group">
+                                            <input
+                                                type="number"
+                                                name="battery.sleepVoltage"
+                                                id="battery.sleepVoltage"
+                                                class="form-control"
+                                                value="2.9"
+                                                step="0.1"
+                                                min="2.5"
+                                                max="3.7"
+                                            />
+                                            <span class="input-group-text"
+                                                >Volts</span
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row my-5 d-flex align-items-top">
+                            <div class="col-lg-3 col-sm-12">
+                                <h5>
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="20"
+                                        height="20"
+                                        fill="currentColor"
+                                        class="bi bi-heart-pulse-fill"
+                                        viewBox="0 0 16 16"
+                                    >
+                                        <path
+                                            d="M1.475 9C2.702 10.84 4.779 12.871 8 15c3.221-2.129 5.298-4.16 6.525-6H12a.5.5 0 0 1-.464-.314l-1.457-3.642-1.598 5.593a.5.5 0 0 1-.945.049L5.889 6.568l-1.473 2.21A.5.5 0 0 1 4 9z"
+                                        />
+                                        <path
+                                            d="M.88 8C-2.427 1.68 4.41-2 7.823 1.143q.09.083.176.171a3 3 0 0 1 .176-.17C11.59-2 18.426 1.68 15.12 8h-2.783l-1.874-4.686a.5.5 0 0 0-.945.049L7.921 8.956 6.464 5.314a.5.5 0 0 0-.88-.091L3.732 8z"
+                                        />
+                                    </svg>
+                                    Notifications
+                                </h5>
+                            </div>
+                            <div class="col-lg-9 col-sm-12">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="notification.ledTx"
+                                                id="notification.ledTx"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="notification.ledTx"
+                                                class="form-label"
+                                                >Tx Led Active</label
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="notification.ledMessage"
+                                                id="notification.ledMessage"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="notification.ledMessage"
+                                                class="form-label"
+                                                >Messsage Rx Led Active</label
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mt-1">
+                                    <div class="col-6">
+                                        <label
+                                            for="notification.ledTxPin"
+                                            class="form-label"
+                                            >Pin used for Tx Led</label
+                                        >                                    
+                                        <div class="input-group">
+                                            <input
+                                                type="number"
+                                                name="notification.ledTxPin"
+                                                id="notification.ledTxPin"
+                                                class="form-control"
+                                                value="13"
+                                            />
+                                            <span class="input-group-text"
+                                                >Pin</span
+                                            >
+                                        </div>
+                                    </div>                                    
+                                    <div class="col-6">
+                                        <label
+                                            for="notification.ledMessagePin"
+                                            class="form-label"
+                                            >Pin used for Message Rx Led</label
+                                        >                                    
+                                        <div class="input-group">
+                                            <input
+                                                type="number"
+                                                name="notification.ledMessagePin"
+                                                id="notification.ledMessagePin"
+                                                class="form-control"
+                                                value="2"
+                                            />
+                                            <span class="input-group-text"
+                                                >Pin</span
+                                            >
+                                        </div>
+                                    </div>                                    
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-6">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="notification.buzzerActive"
+                                                id="notification.buzzerActive"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="notification.buzzerActive"
+                                                class="form-label"
+                                                >Buzzer Active</label
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="notification.ledFlashlight"
+                                                id="notification.ledFlashlight"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="notification.ledFlashlight"
+                                                class="form-label"
+                                                >Flashlight Pin Active</label
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mt-1">                                    
+                                    <div class="col-6">
+                                        <label
+                                            for="notification.buzzerPinTone"
+                                            class="form-label"
+                                            >Buzzer Tone Pin</label
+                                        >                                    
+                                        <div class="input-group">
+                                            <input
+                                                type="number"
+                                                name="notification.buzzerPinTone"
+                                                id="notification.buzzerPinTone"
+                                                class="form-control"
+                                                value="33"
+                                            />
+                                            <span class="input-group-text"
+                                                >Pin</span
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <label
+                                            for="notification.ledFlashlightPin"
+                                            class="form-label"
+                                            >Pin used for Flashlight Pin</label
+                                        >                                    
+                                        <div class="input-group">
+                                            <input
+                                                type="number"
+                                                name="notification.ledFlashlightPin"
+                                                id="notification.ledFlashlightPin"
+                                                class="form-control"
+                                                value="14"
+                                            />
+                                            <span class="input-group-text"
+                                                >Pin</span
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <label 
+                                            for="notification.buzzerPinVcc" 
+                                            class="form-label"
+                                            >Buzzer Vcc Pin</label>
+                                        <div class="input-group">
+                                            <input
+                                                type="number"
+                                                name="notification.buzzerPinVcc"
+                                                id="notification.buzzerPinVcc"
+                                                class="form-control"
+                                                value="25"
+                                            />
+                                            <span class="input-group-text">Pin</span>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-6">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="notification.bootUpBeep"
+                                                id="notification.bootUpBeep"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="notification.bootUpBeep"
+                                                class="form-label"
+                                                >Boot Up Beep</label
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="notification.txBeep"
+                                                id="notification.txBeep"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="notification.txBeep"
+                                                class="form-label"
+                                                >Tx Beep</label
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="notification.messageRxBeep"
+                                                id="notification.messageRxBeep"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="notification.messageRxBeep"
+                                                class="form-label"
+                                                >Message Rx Beep</label
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="notification.stationBeep"
+                                                id="notification.stationBeep"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="notification.stationBeep"
+                                                class="form-label"
+                                                >Station Rx Beep</label
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="notification.lowBatteryBeep"
+                                                id="notification.lowBatteryBeep"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="notification.lowBatteryBeep"
+                                                class="form-label"
+                                                >Low Battery Beep</label
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="notification.shutDownBeep"
+                                                id="notification.shutDownBeep"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="notification.shutDownBeep"
+                                                class="form-label"
+                                                >Shutdown Beep</label
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row my-5 d-flex align-items-top">
+                            <div class="col-lg-3 col-sm-12">
+                                <h5>
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="20"
+                                        height="20"
+                                        fill="currentColor"
+                                        class="bi bi-heart-pulse-fill"
+                                        viewBox="0 0 16 16"
+                                    >
+                                        <path
+                                            d="M1.475 9C2.702 10.84 4.779 12.871 8 15c3.221-2.129 5.298-4.16 6.525-6H12a.5.5 0 0 1-.464-.314l-1.457-3.642-1.598 5.593a.5.5 0 0 1-.945.049L5.889 6.568l-1.473 2.21A.5.5 0 0 1 4 9z"
+                                        />
+                                        <path
+                                            d="M.88 8C-2.427 1.68 4.41-2 7.823 1.143q.09.083.176.171a3 3 0 0 1 .176-.17C11.59-2 18.426 1.68 15.12 8h-2.783l-1.874-4.686a.5.5 0 0 0-.945.049L7.921 8.956 6.464 5.314a.5.5 0 0 0-.88-.091L3.732 8z"
+                                        />
+                                    </svg>
+                                    PTT Trigger
+                                </h5>
+                            </div>
+                            <div class="col-9 mt-2">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="ptt.active"
+                                                id="ptt.active"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="ptt.active"
+                                                class="form-label"
+                                                >Enable PTT Trigger</label
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="ptt.reverse"
+                                                id="ptt.reverse"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="ptt.reverse"
+                                                class="form-label"
+                                                >PTT in Reverse Mode</label
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mt-1">
+                                    <div class="col-6">
+                                        <label
+                                            for="ptt.preDelay"
+                                            class="form-label"
+                                            >Time to enable trigger before Tx</label
+                                        >                                    
+                                        <div class="input-group">
+                                            <input
+                                                type="number"
+                                                name="ptt.preDelay"
+                                                id="ptt.preDelay"
+                                                placeholder="0"
+                                                class="form-control"
+                                                value="0"
+                                                step="50"
+                                                min="0"
+                                                max="2000"
+                                            />
+                                            <span class="input-group-text"
+                                                >miliseconds</span
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <label
+                                            for="ptt.postDelay"
+                                            class="form-label"
+                                            >Time to disable trigger after Tx</label
+                                        >                                    
+                                        <div class="input-group">
+                                            <input
+                                                type="number"
+                                                name="ptt.postDelay"
+                                                id="ptt.postDelay"
+                                                placeholder="0"
+                                                class="form-control"
+                                                value="0"
+                                                step="50"
+                                                min="0"
+                                                max="2000"
+                                            />
+                                            <span class="input-group-text"
+                                                >miliseconds</span
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-6">
+                                        <label
+                                            for="ptt.io_pin"
+                                            class="form-label"
+                                            >Pin used for external Amp trigger</label
+                                        >                                    
+                                        <div class="input-group">
+                                            <input
+                                                type="number"
+                                                name="ptt.io_pin"
+                                                id="ptt.io_pin"
+                                                class="form-control"
+                                                value="4"
+                                            />
+                                            <span class="input-group-text"
+                                                >Pin</span
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+</section>
+<section class="panel-section" id="sec-telemetry">
+                        <div class="row my-5 d-flex align-items-top">
+                            <div class="col-lg-3 col-sm-12">
+                                <h5>
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="20"
+                                        height="20"
+                                        fill="currentColor"
+                                        class="bi bi-broadcast-pin"
+                                        viewBox="0 0 16 16"
+                                    >
+                                        <path
+                                            d="M3.05 3.05a7 7 0 0 0 0 9.9.5.5 0 0 1-.707.707 8 8 0 0 1 0-11.314.5.5 0 0 1 .707.707m2.122 2.122a4 4 0 0 0 0 5.656.5.5 0 1 1-.708.708 5 5 0 0 1 0-7.072.5.5 0 0 1 .708.708m5.656-.708a.5.5 0 0 1 .708 0 5 5 0 0 1 0 7.072.5.5 0 1 1-.708-.708 4 4 0 0 0 0-5.656.5.5 0 0 1 0-.708m2.122-2.12a.5.5 0 0 1 .707 0 8 8 0 0 1 0 11.313.5.5 0 0 1-.707-.707 7 7 0 0 0 0-9.9.5.5 0 0 1 0-.707zM6 8a2 2 0 1 1 2.5 1.937V15.5a.5.5 0 0 1-1 0V9.937A2 2 0 0 1 6 8"
+                                        />
+                                    </svg>
+                                    Telemetry
+                                </h5>
+                                <small>Telemetry data to be available on Screen, as Telemetry APRS Packet or as APRS Wx Packet</small>
+                            </div>
+                            <div class="col-9 mt-2">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="telemetry.active"
+                                                id="telemetry.active"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="telemetry.active"
+                                                class="form-label"
+                                                >Activate Sensor
+                                                <small
+                                                    >(Requires BME280/BMP280/BME680/SHTC3 sensor)</small
+                                                ></label
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                type="checkbox"
+                                                name="telemetry.sendTelemetry"
+                                                id="telemetry.sendTelemetry"
+                                                class="form-check-input"
+                                            />
+                                            <label
+                                                for="telemetry.sendTelemetry"
+                                                class="form-label"
+                                                >Send Telemetry via LoRa APRS
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="telemetry.temperatureCorrection" class="form-label"
+                                            >Temperature Correction</label
+                                        >
+                                        <div class="input-group">
+                                            <input
+                                                type="number"
+                                                name="telemetry.temperatureCorrection"
+                                                id="telemetry.temperatureCorrection"
+                                                placeholder="0.0"
+                                                class="form-control"
+                                                step="0.1"
+                                                min="-5"
+                                                max="5"
+                                            />
+                                            <span class="input-group-text"
+                                                >Celsius</span
+                                            >
+                                        </div>
+                                    </div>                                    
+                                </div>
+                            </div>
+                        </div>
+</section>
+<section class="panel-section" id="sec-administration">
+<div class="row my-5 d-flex align-items-top">
+                            <div class="col-lg-3 col-sm-12">
+                                <h5>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/></svg>
+                                    Backup
+                                </h5>
+                                <small>Download the current configuration as a JSON file, or restore a previous one.</small>
+                            </div>
+                            <div class="col-lg-9 col-sm-12">
+                                <button type="button" class="btn btn-outline-secondary me-2" id="backup">Download</button>
+                                <button type="button" class="btn btn-outline-secondary" id="restore">Restore</button>
+                            </div>
+                        </div>
+
+<div class="row my-5 d-flex align-items-top">
+                            <div class="col-lg-3 col-sm-12">
+                                <h5>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M7.5 1v7h1V1z"/><path d="M3 8.812a5 5 0 0 1 2.578-4.375l-.485-.874A6 6 0 1 0 11 3.616l-.501.865A5 5 0 1 1 3 8.812"/></svg>
+                                    Reboot
+                                </h5>
+                                <small>Restart the Tracker.</small>
+                            </div>
+                            <div class="col-lg-9 col-sm-12">
+                                <button type="button" class="btn btn-outline-danger" id="reboot">Reboot Device</button>
+                            </div>
+                        </div>
+</section>
+<section class="panel-section" id="sec-about"><div class="about-card"><footer
+                    class="my-5 py-5 text-body-secondary text-center text-small"
+                >
+                    <p class="mb-4 small" id="buildInfo">%BUILD_INFO%</p>
+                    <p class="mb-1 small">
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="16"
+                            height="16"
+                            fill="currentColor"
+                            class="bi bi-cc-circle-fill"
+                            viewBox="0 0 16 16"
+                        >
+                            <path
+                                d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.408 5.89c.681 0 1.138.47 1.187 1.107h1.147v-.11c-.053-1.187-1.024-2-2.343-2-1.604 0-2.518 1.05-2.518 2.751v.747c0 1.7.906 2.73 2.518 2.73 1.314 0 2.285-.792 2.343-1.939v-.114H6.595c-.049.615-.497 1.05-1.187 1.05-.84 0-1.318-.62-1.318-1.727v-.742c0-1.112.488-1.754 1.318-1.754Zm5.404 0c.68 0 1.138.47 1.186 1.107h1.147v-.11c-.053-1.187-1.024-2-2.342-2-1.604 0-2.518 1.05-2.518 2.751v.747c0 1.7.905 2.73 2.518 2.73 1.314 0 2.285-.792 2.342-1.939v-.114h-1.147c-.048.615-.496 1.05-1.186 1.05-.84 0-1.319-.62-1.319-1.727v-.742c0-1.112.488-1.754 1.319-1.754Z"
+                            />
+                        </svg>
+                        2026
+<b>9W2HQH</b>:
+LoRa APRS Tracker [MY] Mod v1.0.
+
+                    
+                
+                </footer></div></section>
+    </div>
+  </main>
+</div>
+</form>
+        <div
+            class="modal fade"
+            id="saveModal"
+            tabindex="-1"
+            aria-labelledby="saveModal"
+            aria-hidden="true"
+        >
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Saving settings</h5>
+                    </div>
+                    <div class="modal-body">
+                        Settings will be saved and Tracker will reboot
+                    </div>
+                    <div class="modal-footer">Stopping WiFiAP...</div>
+                </div>
+            </div>
+        </div>
+        <div
+            class="modal fade"
+            id="savedModal"
+            tabindex="-1"
+            aria-labelledby="saveModal"
+            aria-hidden="true"
+        >
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Settings</h5>
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"
+                        ></button>
+                    </div>
+                    <div class="modal-body">Settings saved!</div>
+                    <div class="modal-footer">
+                        <button
+                            type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal"
+                        >
+                            Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+            <div id="toast" class="toast hide" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="toast-header">
+                    <strong class="me-auto">System Message</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+                <div class="toast-body text-center"></div>
+            </div>
+        </div>
+        <script src="/bootstrap.js"></script>
+    <script src="/script.js"></script>
+<script>
+(function(){
+  var SUN='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6m0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg>';
+  var MOON='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/></svg>';
+  var NIGHT='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></svg>';
+  var btn=document.getElementById("themeToggle");
+  var ORDER=["light","dark","night"], ICONS={light:SUN,dark:MOON,night:NIGHT};
+  function logical(){var s=localStorage.getItem("trackerTheme");if(s)return s;return (window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark";}
+  function paint(name){var r=document.documentElement;if(name==="night"){r.setAttribute("data-bs-theme","dark");r.setAttribute("data-variant","night");}else{r.setAttribute("data-bs-theme",name);r.removeAttribute("data-variant");}if(btn)btn.innerHTML=ICONS[name]||MOON;}
+  paint(logical());
+  if(btn)btn.addEventListener("click",function(){var c=logical();var n=ORDER[(ORDER.indexOf(c)+1)%ORDER.length];try{localStorage.setItem("trackerTheme",n);}catch(e){}paint(n);});
+  document.querySelectorAll(".side-link[data-target]").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll(".side-link").forEach(function(x){x.classList.remove("active");});
+      document.querySelectorAll(".panel-section").forEach(function(s){s.classList.remove("active");});
+      b.classList.add("active");var el=document.getElementById(b.dataset.target);if(el)el.classList.add("active");
+    });
+  });
+  var bi=document.getElementById("buildInfo");
+  if(bi){var h=bi.innerHTML; if(/Version date/i.test(h)){h=h.replace(/(<br\s*\/?>)[\s\S]*?(?=Version date)/i,"$1");bi.innerHTML="Board / Environment = "+h;}}
+})();
+</script>
+    </body>
+</html>
