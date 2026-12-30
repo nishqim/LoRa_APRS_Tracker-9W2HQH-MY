@@ -1,4 +1,4 @@
-/* Mod by Haqim - 9W2HQH (v1.0)
+/* Mod by Haqim - 9W2HQH (v1.1)
  *
  * This file is part of LoRa APRS Tracker.
  *
@@ -345,16 +345,18 @@ void displayShow(const String& header, const String& line1, const String& line2,
         #endif
         #if defined(HELTEC_WIRELESS_TRACKER)
             sprite.fillSprite(TFT_BLACK);
-            sprite.fillRect(0, 0, 160, 19, TFT_YELLOW);
+            sprite.fillRect(6, 0, 148, 19, TFT_YELLOW);
             sprite.setTextFont(0);
             sprite.setTextSize(bigSizeFont);
             sprite.setTextColor(TFT_BLACK, TFT_YELLOW);
-            sprite.drawString(header, 3, 3);
+            sprite.setTextDatum(TC_DATUM);
+            sprite.drawString(header, 80, 3);
 
             const String* const lines[] = {&line1, &line2};
 
             sprite.setTextSize(smallSizeFont);
             sprite.setTextColor(TFT_WHITE, TFT_BLACK);
+            sprite.setTextDatum(TL_DATUM);
 
             int yLineOffset = (lineSpacing * 2) - 2;
 
@@ -363,12 +365,12 @@ void displayShow(const String& header, const String& line1, const String& line2,
                 if (text.length() > 0) {
                     while (text.length() > 0) {
                         String chunk = text.substring(0, maxLineLength);
-                        sprite.drawString(chunk, 3, yLineOffset);
+                        sprite.drawString(chunk, 8, yLineOffset);
                         text = text.substring(maxLineLength);
                         yLineOffset += lineSpacing;
                     }
                 } else {
-                    sprite.drawString(text, 3, yLineOffset);
+                    sprite.drawString(text, 8, yLineOffset);
                     yLineOffset += lineSpacing;
                 }
             }
@@ -452,16 +454,18 @@ void displayShow(const String& header, const String& line1, const String& line2,
         #endif
         #if defined(HELTEC_WIRELESS_TRACKER)
             sprite.fillSprite(TFT_BLACK);
-            sprite.fillRect(0, 0, 160, 19, redColor);
+            sprite.fillRect(6, 0, 148, 19, redColor);
             sprite.setTextFont(0);
             sprite.setTextSize(bigSizeFont);
             sprite.setTextColor(TFT_WHITE, redColor);
-            sprite.drawString(header, 3, 3);
+            sprite.setTextDatum(TC_DATUM);
+            sprite.drawString(header, 80, 3);
 
             const String* const lines[] = {&line1, &line2, &line3, &line4, &line5};
 
             sprite.setTextSize(smallSizeFont);
             sprite.setTextColor(TFT_WHITE, TFT_BLACK);
+            sprite.setTextDatum(TL_DATUM);
 
             int yLineOffset = (lineSpacing * 2) - 2;
 
@@ -470,12 +474,12 @@ void displayShow(const String& header, const String& line1, const String& line2,
                 if (text.length() > 0) {
                     while (text.length() > 0) {
                         String chunk = text.substring(0, maxLineLength);
-                        sprite.drawString(chunk, 3, yLineOffset);
+                        sprite.drawString(chunk, 8, yLineOffset);
                         text = text.substring(maxLineLength);
                         yLineOffset += lineSpacing;
                     }
                 } else {
-                    sprite.drawString(text, 3, yLineOffset);
+                    sprite.drawString(text, 8, yLineOffset);
                     yLineOffset += lineSpacing;
                 }
             }
@@ -569,9 +573,9 @@ void startupScreen(uint8_t index, const String& version) {
         case 2: workingFreq += "UK]"; break;
         case 3: workingFreq += "US]"; break;
     }
-   displayShow("  LoRa APRS", "        (TRACKER)", workingFreq, "", "      MOD BY 9W2HQH", "           v1.0", 4000);
+   displayShow("  LoRa APRS", "        (TRACKER)", workingFreq, "", "      MOD BY 9W2HQH", "           v1.1", 4000);
 
-    logger.log(logging::LoggerLevel::LOGGER_LEVEL_INFO, "Main", "9W2HQH --> LoRa APRS Tracker [MY] v1.0");
+    logger.log(logging::LoggerLevel::LOGGER_LEVEL_INFO, "Main", "9W2HQH --> LoRa APRS Tracker [MY] v1.1");
     logger.log(logging::LoggerLevel::LOGGER_LEVEL_INFO, "Main", "Version: %s", version);
 }
 
