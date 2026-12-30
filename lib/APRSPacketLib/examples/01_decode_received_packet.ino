@@ -31,7 +31,7 @@ const String gpsDDMPacket = "AB1CDE-7>APLRT1,WIDE1-1:=3347.12N/07024.56W>180/045
 const String messagePacket = "AB1CDE-7>APLRT1,WIDE1-1:::XY9ZZZ-5 :Hello from AB1CDE!{001";
 
 // Status packet
-const String statusPacket = "AB1CDE-7>APLRT1,WIDE1-1:>Running APRSPacketLib v1.1";
+const String statusPacket = "AB1CDE-7>APLRT1,WIDE1-1:>Running APRSPacketLib v1.2";
 
 // Telemetry packet
 const String telemetryPacket = "AB1CDE-7>APLRT1,WIDE1-1:T#123,045,030,000,000,000,00000000";

@@ -1,4 +1,4 @@
-/* Mod by Haqim - 9W2HQH (v1.1)
+/* Mod by Haqim - 9W2HQH (v1.2)
  *
  * This file is part of LoRa APRS Tracker.
  *
@@ -412,7 +412,9 @@ void drawSymbol(int symbolIndex, bool bluetoothActive) {
     #ifdef HAS_TFT
         if (bluetoothActive) bitMap = bluetoothSymbol;
         #if defined(HELTEC_WIRELESS_TRACKER)
-            sprite.drawBitmap(128 - SYMBOL_WIDTH, 3, bitMap, SYMBOL_WIDTH, SYMBOL_HEIGHT, TFT_WHITE);
+        sprite.drawBitmap(128 - SYMBOL_WIDTH + 6, 3, bitMap, SYMBOL_WIDTH, SYMBOL_HEIGHT, TFT_WHITE);
+
+
         #endif
         #if defined(TTGO_T_DECK_GPS) || defined(TTGO_T_DECK_PLUS)
             sprite.drawBitmap(280, 70, bitMap, SYMBOL_WIDTH, SYMBOL_HEIGHT, TFT_WHITE);
@@ -459,13 +461,14 @@ void displayShow(const String& header, const String& line1, const String& line2,
             sprite.setTextSize(bigSizeFont);
             sprite.setTextColor(TFT_WHITE, redColor);
             sprite.setTextDatum(TC_DATUM);
-            sprite.drawString(header, 80, 3);
+            sprite.drawString(header, 64, 3);
 
             const String* const lines[] = {&line1, &line2, &line3, &line4, &line5};
 
             sprite.setTextSize(smallSizeFont);
             sprite.setTextColor(TFT_WHITE, TFT_BLACK);
-            sprite.setTextDatum(TL_DATUM);
+            sprite.setTextDatum(TC_DATUM);
+
 
             int yLineOffset = (lineSpacing * 2) - 2;
 
@@ -474,12 +477,12 @@ void displayShow(const String& header, const String& line1, const String& line2,
                 if (text.length() > 0) {
                     while (text.length() > 0) {
                         String chunk = text.substring(0, maxLineLength);
-                        sprite.drawString(chunk, 8, yLineOffset);
+                        sprite.drawString(chunk, 80, yLineOffset);
                         text = text.substring(maxLineLength);
                         yLineOffset += lineSpacing;
                     }
                 } else {
-                    sprite.drawString(text, 8, yLineOffset);
+                    sprite.drawString(text, 80, yLineOffset);
                     yLineOffset += lineSpacing;
                 }
             }
@@ -573,9 +576,9 @@ void startupScreen(uint8_t index, const String& version) {
         case 2: workingFreq += "UK]"; break;
         case 3: workingFreq += "US]"; break;
     }
-   displayShow("  LoRa APRS", "        (TRACKER)", workingFreq, "", "      MOD BY 9W2HQH", "           v1.1", 4000);
+   displayShow("  LoRa APRS", "        (TRACKER)", workingFreq, "", "      MOD BY 9W2HQH", "           v1.2", 4000);
 
-    logger.log(logging::LoggerLevel::LOGGER_LEVEL_INFO, "Main", "9W2HQH --> LoRa APRS Tracker [MY] v1.1");
+    logger.log(logging::LoggerLevel::LOGGER_LEVEL_INFO, "Main", "9W2HQH --> LoRa APRS Tracker [MY] v1.2");
     logger.log(logging::LoggerLevel::LOGGER_LEVEL_INFO, "Main", "Version: %s", version);
 }
 

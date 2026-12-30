@@ -1,4 +1,4 @@
-/* Mod by Haqim - 9W2HQH (v1.1)
+/* Mod by Haqim - 9W2HQH (v1.2)
  *
  * This file is part of LoRa APRS Tracker.
  *
@@ -168,27 +168,27 @@ namespace MENU_Utils {
 
         switch (menuDisplay) { // Graphic Menu is in here!!!!
             case 1:     // 1. Messages
-                displayShow("<< MENU >>","  6.Extras", "> 1.Messages", "  2.Configuration", "  3.Reports", lastLine);
+                        displayShow("  << MENU >>"," 6.Extras", "> 1.Messages", " 2.Configuration", " 3.Reports", lastLine);
                 break;
             case 2:     // 2. Configuration
-                displayShow("<< MENU >>", "  1.Messages", "> 2.Configuration", "  3.Reports", "  4.Stations", lastLine);
+                        displayShow("  << MENU >>", " 1.Messages", "> 2.Configuration", " 3.Reports", " 4.Stations", lastLine);
                 break;
             case 3:     //3. Reports
-                displayShow("<< MENU >>", "  2.Configuration", "> 3.Reports", "  4.Stations", "  5.Winlink/Mail", lastLine);
+                        displayShow("  << MENU >>", " 2.Configuration", "> 3.Reports", " 4.Stations", " 5.Winlink/Mail", lastLine);
                 break;
             case 4:     //4. Stations
-                displayShow("<< MENU >>", "  3.Reports", "> 4.Stations", "  5.Winlink/Mail", "  6.Extras", lastLine);
+                        displayShow("  << MENU >>", " 3.Reports", "> 4.Stations", " 5.Winlink/Mail", " 6.Extras", lastLine);
                 break;
             case 5:     //5. Winlink
-                displayShow("<< MENU >>", "  4.Stations", "> 5.Winlink/Mail", "  6.Extras", "  1.Messages", lastLine);
+                        displayShow("  << MENU >>", " 4.Stations", "> 5.Winlink/Mail", " 6.Extras", " 1.Messages", lastLine);
                 break;
             case 6:     //6. Extras
-                displayShow("<< MENU >>", "  5.Winlink/Mail", "> 6.Extras", "  1.Messages", "  2.Configuration", lastLine);
+                        displayShow("  << MENU >>", " 5.Winlink/Mail", "> 6.Extras", " 1.Messages", " 2.Configuration", lastLine);
                 break;
 
 //////////
             case 10:    // 1.Messages ---> Messages Read
-                displayShow(" MESSAGES>", "> Read (" + String(MSG_Utils::getNumAPRSMessages()) + ")", "  Write", "  Delete", "  Net Check-In", lastLine);
+                        displayShow("  MESSAGES>", "> Read (" + String(MSG_Utils::getNumAPRSMessages()) + ")", " Write", " Delete", " Net Check-In", lastLine);
                 break;
             case 100:   // 1.Messages ---> Messages Read ---> Display Received/Saved APRS Messages
                 {
@@ -207,7 +207,7 @@ namespace MENU_Utils {
                 }
                 break;
             case 11:    // 1.Messages ---> Messages Write
-                displayShow(" MESSAGES>", "  Read (" + String(MSG_Utils::getNumAPRSMessages()) + ")", "> Write", "  Delete", "  APRSThursday", lastLine);
+                        displayShow("  MESSAGES>", " Read (" + String(MSG_Utils::getNumAPRSMessages()) + ")", "> Write", " Delete", " Net Check-In", lastLine);
                 break;
             case 110:   // 1.Messages ---> Messages Write ---> Write
                 if (keyDetected || keyboardConnected) {
