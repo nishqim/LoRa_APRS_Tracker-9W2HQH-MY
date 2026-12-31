@@ -1,4 +1,4 @@
-/* Mod by Haqim - 9W2HQH (v1.3)
+/* Mod by Haqim - 9W2HQH (v1.4)
  *
  * This file is part of LoRa APRS Tracker.
  *
@@ -576,9 +576,9 @@ void startupScreen(uint8_t index, const String& version) {
         case 2: workingFreq += "UK]"; break;
         case 3: workingFreq += "US]"; break;
     }
-           displayShow("  LoRa APRS", " (TRACKER)", workingFreq, "", "  MOD BY 9W2HQH", "      v1.3", 4000);
+           displayShow("  LoRa APRS", "(TRACKER)", workingFreq, "", "MOD BY 9W2HQH", "v1.4", 4000);
 
-    logger.log(logging::LoggerLevel::LOGGER_LEVEL_INFO, "Main", "9W2HQH --> LoRa APRS Tracker [MY] v1.3");
+    logger.log(logging::LoggerLevel::LOGGER_LEVEL_INFO, "Main", "9W2HQH --> LoRa APRS Tracker [MY] v1.4");
     logger.log(logging::LoggerLevel::LOGGER_LEVEL_INFO, "Main", "Version: %s", version);
 }
 

@@ -1,4 +1,4 @@
-/* Mod by Haqim - 9W2HQH (v1.3)
+/* Mod by Haqim - 9W2HQH (v1.4)
  *
  * This file is part of LoRa APRS Tracker.
  *
@@ -170,6 +170,11 @@ namespace KEYBOARD_Utils {
         } else if (menuDisplay >= 130 && menuDisplay <= 133) {
             menuDisplay++;
             if (menuDisplay > 133) menuDisplay = 130;
+    } else if (menuDisplay >= 1320 && menuDisplay <= 1321) {
+        menuDisplay = (menuDisplay == 1320) ? 1321 : 1320;
+
+
+
         } else if (menuDisplay == 100) {
             messagesIterator++;
             if (messagesIterator == MSG_Utils::getNumAPRSMessages()) {
@@ -357,18 +362,29 @@ namespace KEYBOARD_Utils {
                     menuDisplay = 13;
                 #endif
             }
-        } else if (menuDisplay == 132 || menuDisplay == 133) {
-            if (menuDisplay == 132) {
-                displayShow(" NET CHECK-IN", "Sending:", "#APRSOTA", 2000);
-                MSG_Utils::addToOutputBuffer(0, "APRSPH", "#APRSOTA Check-in from LoRa APRS [MY] Mod by 9W2HQH! 73");
-            } else {
-                displayShow(" APRS Thu.", "", " Keep Subscribed", 2000);
-                MSG_Utils::addToOutputBuffer(0, "ANSRVR", "K HOTG");
-            }
+            } else if (menuDisplay == 132 || menuDisplay == 133) {
+        if (menuDisplay == 132) {
+            menuDisplay = 1320;
+        } else {
+            displayShow(" APRS Thu.", "", " Keep Subscribed", 2000);
+            MSG_Utils::addToOutputBuffer(0, "ANSRVR", "K HOTG");
             #ifdef HAS_JOYSTICK
                 menuDisplay = 13;
             #endif
         }
+    } else if (menuDisplay == 1320 || menuDisplay == 1321) {
+        if (menuDisplay == 1320) {
+            displayShow(" APRSOTA", "Sending PING", "to OTA...", 2000);
+            MSG_Utils::addToOutputBuffer(0, "OTA", "PING my first aprs message");
+        } else {
+            displayShow(" APRSOTA", "Sending HOST", "to OTA...", 2000);
+            MSG_Utils::addToOutputBuffer(0, "OTA", "HOST op from LoRa Tracker 9W2HQH");
+        }
+        #ifdef HAS_JOYSTICK
+            menuDisplay = 13;
+        #endif
+    }
+
 
 
         else if (menuDisplay == 210) {

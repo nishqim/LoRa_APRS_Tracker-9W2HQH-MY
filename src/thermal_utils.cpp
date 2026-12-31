@@ -1,4 +1,4 @@
-/* Mod by Haqim - 9W2HQH (v1.3)
+/* Mod by Haqim - 9W2HQH (v1.4)
  *
  * This file is part of LoRa APRS Tracker.
  *
@@ -17,7 +17,7 @@
  */
 
 // Fan / thermal control adapted from KJ7NYE's LoRa_FieldOps_APRS_Tracker (GPLv3)
-// NTC circuit (T-Beam 1W v1.3 schematic): 3V3 -> NCP18XH103F03RB -> TEMP_PIN -> 10K -> GND
+// NTC circuit (T-Beam 1W v1.4 schematic): 3V3 -> NCP18XH103F03RB -> TEMP_PIN -> 10K -> GND
 
 #include "board_pinout.h"
 

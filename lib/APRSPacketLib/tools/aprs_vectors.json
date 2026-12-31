@@ -1,6 +1,6 @@
 {
   "_generator": "tools/gen_aprs_vectors.py generate",
-  "_spec": "APRS Protocol Reference v1.3 section 9 (Compressed Position)",
+  "_spec": "APRS Protocol Reference v1.4 section 9 (Compressed Position)",
   "_lat_factor": 380926,
   "_lon_factor": 190463,
   "_t_byte_cs": "G",

@@ -1,4 +1,4 @@
-/* Mod by Haqim - 9W2HQH (v1.3)
+/* Mod by Haqim - 9W2HQH (v1.4)
  *
  * This file is part of LoRa APRS Tracker.
  *
@@ -310,6 +310,17 @@ namespace MENU_Utils {
             case 131:   // 1.Messages ---> APRSThursday ---> Delete: ALL
                 displayShow("  NET CHECK-IN", " #APRSThursday", "> #APRSMYSunday", " #APRSOTA", " KeepSub", lastLine);
                 break;
+            
+            case 1320:
+                    displayShow("   < APRSOTA >", "> 1. ACTIVATE 1ST TIME", "  2. GO ON AIR", "", "Enter = OK, Back", lastLine);
+        break;
+    case 1321:
+        displayShow("   < APRSOTA >", "  1. ACTIVATE 1ST TIME", "> 2. GO ON AIR", "", "Enter = OK, Back", lastLine);
+        break;
+
+        
+       
+
             case 1310:
                 if (messageText.length() <= 67) {
                     #ifdef HAS_TFT
