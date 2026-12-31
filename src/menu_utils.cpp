@@ -1,4 +1,4 @@
-/* Mod by Haqim - 9W2HQH (v1.2)
+/* Mod by Haqim - 9W2HQH (v1.3)
  *
  * This file is part of LoRa APRS Tracker.
  *
@@ -188,7 +188,7 @@ namespace MENU_Utils {
 
 //////////
             case 10:    // 1.Messages ---> Messages Read
-                        displayShow("  MESSAGES>", "> Read (" + String(MSG_Utils::getNumAPRSMessages()) + ")", " Write", " Delete", " Net Check-In", lastLine);
+                                displayShow("   < MESSAGES >", "> Read (" + String(MSG_Utils::getNumAPRSMessages()) + ")", " Write", " Delete", " Net Check-In", lastLine);
                 break;
             case 100:   // 1.Messages ---> Messages Read ---> Display Received/Saved APRS Messages
                 {
@@ -197,31 +197,31 @@ namespace MENU_Utils {
 
                     #ifdef HAS_TFT
                         #if defined(HELTEC_WIRELESS_TRACKER)
-                            displayShow(" MSG APRS>", "From --> " + msgSender, msgText,"                 Next=Down", "", "");
+                            displayShow(" < MSG APRS >", "From --> " + msgSender, msgText, "             Next=Down", "", "");
                         #else   // T-Deck
-                            displayShow("MSG APRS>", "From --> " + msgSender, msgText,"             Next=Down", "", "");
+                            displayShow(" < MSG APRS >", "From --> " + msgSender, msgText, "             Next=Down", "", "");
                         #endif
                     #else
-                        displayShow(" MSG APRS>", "From --> " + msgSender, msgText, "", "", "           Next=Down");
+                        displayShow(" < MSG APRS >", "From --> " + msgSender, msgText, "             Next=Down", "", "");
                     #endif
                 }
                 break;
             case 11:    // 1.Messages ---> Messages Write
-                        displayShow("  MESSAGES>", " Read (" + String(MSG_Utils::getNumAPRSMessages()) + ")", "> Write", " Delete", " Net Check-In", lastLine);
+                        displayShow("   < MESSAGES >", " Read (" + String(MSG_Utils::getNumAPRSMessages()) + ")", "> Write", " Delete", " Net Check-In", lastLine);
                 break;
             case 110:   // 1.Messages ---> Messages Write ---> Write
                 if (keyDetected || keyboardConnected) {
                     #ifdef HAS_TFT
                         #if defined(HELTEC_WIRELESS_TRACKER)
-                            displayShow("WRITE MSG>", "", "CALLSIGN = " + String(messageCallsign), "", "", "<Back               Enter>");
+                            displayShow(" < WRITE MSG >", "", "CALLSIGN = " + String(messageCallsign), "", "", "<Back          Enter>");
                         #else   //  T-DECK
-                            displayShow("WRITE MSG>", "", "CALLSIGN = " + String(messageCallsign), "", "", "<Back           Enter>");
+                            displayShow(" < WRITE MSG >", "", "CALLSIGN = " + String(messageCallsign), "", "", "<Back          Enter>");
                         #endif
                     #else
-                        displayShow("WRITE MSG>", "", "CALLSIGN = " + String(messageCallsign), "", "", "<Back          Enter>");
+                        displayShow(" < WRITE MSG >", "", "CALLSIGN = " + String(messageCallsign), "", "", "<Back          Enter>");
                     #endif
                 } else {
-                    displayShow("WRITE MSG>", "", "No Keyboard Detected", "Can't write Message", "", "1P = Back");
+                    displayShow(" < WRITE MSG >", "", "No Keyboard Detected", "Can't write Message", "", "1P = Back");
                 }
                 break;
             case 111:
@@ -260,16 +260,16 @@ namespace MENU_Utils {
                 }
                 break;
             case 12:    // 1.Messages ---> Messages Delete
-                displayShow(" MESSAGES>", "  Read (" + String(MSG_Utils::getNumAPRSMessages()) + ")", "  Write", "> Delete", "  Net Check-In", lastLine);
+                displayShow("   < MESSAGES >", "  Read (" + String(MSG_Utils::getNumAPRSMessages()) + ")", "  Write", "> Delete", "  Net Check-In", lastLine);
                 break;
             case 120:   // 1.Messages ---> Messages Delete ---> Delete: ALL
-                displayShow("DELETE MSG", "", "  DELETE APRS MSG?", "", "", " Confirm = LP or '>'");
+                displayShow(" DELETE MSG", "", "  DELETE APRS MSG?", "", "", " Confirm = LP or '>'");
                 break;
             case 13:    // 1.Messages ---> APRSThursday
-                displayShow(" MESSAGES>", " Read (" + String(MSG_Utils::getNumAPRSMessages()) + ")", " Write", " Delete", "> Net Check-In", lastLine);
+                displayShow("   < MESSAGES >", " Read (" + String(MSG_Utils::getNumAPRSMessages()) + ")", " Write", " Delete", "> Net Check-In", lastLine);
                 break;
             case 130:   // 1.Messages ---> APRSThursday ---> Delete: ALL
-                        displayShow(" NET CHECK-IN", "> #APRSThursday", " #APRSMYSunday", " #APRSOTA", " KeepSub", lastLine);
+                        displayShow("  NET CHECK-IN", "> #APRSThursday", " #APRSMYSunday", " #APRSOTA", " KeepSub", lastLine);
 
                 break;
             case 1300:
@@ -308,7 +308,7 @@ namespace MENU_Utils {
                 }
                 break;
             case 131:   // 1.Messages ---> APRSThursday ---> Delete: ALL
-                displayShow(" NET CHECK-IN", " #APRSThursday", "> #APRSMYSunday", " #APRSOTA", " KeepSub", lastLine);
+                displayShow("  NET CHECK-IN", " #APRSThursday", "> #APRSMYSunday", " #APRSOTA", " KeepSub", lastLine);
                 break;
             case 1310:
                 if (messageText.length() <= 67) {
@@ -346,116 +346,116 @@ namespace MENU_Utils {
                 }
                 break;
             case 132:   // 1.Messages ---> APRSThursday ---> Delete: ALL
-                displayShow(" NET CHECK-IN", " #APRSThursday", " #APRSMYSunday", "> #APRSOTA", " KeepSub", lastLine);
+                displayShow("  NET CHECK-IN", " #APRSThursday", " #APRSMYSunday", "> #APRSOTA", " KeepSub", lastLine);
 
                 break;
             case 133:   // 1.Messages ---> APRSThursday ---> Delete: ALL
-                displayShow(" NET CHECK-IN", " #APRSThursday", " #APRSMYSunday", " #APRSOTA", "> KeepSub", lastLine);
+                displayShow("  NET CHECK-IN", " #APRSThursday", " #APRSMYSunday", " #APRSOTA", "> KeepSub", lastLine);
                 break;
 
 //////////
             case 20:    // 2.Configuration ---> Callsign
-                displayShow(" CONFIG>", "  Power Off", "> Change Callsign ", "  Change Frequency", "  Display",lastLine);
+                displayShow("   < CONFIG >", "  Power Off", "> Change Callsign ", "  Change Frequency", "  Display",lastLine);
                 break;
             case 21:    // 2.Configuration ---> Change Freq
-                displayShow(" CONFIG>", "  Change Callsign ", "> Change Frequency", "  Display", "  " + checkBTType() + " (" + checkProcessActive(bluetoothActive) + ")",lastLine);
+                displayShow("  < CONFIG >", "  Change Callsign ", "> Change Frequency", "  Display", "  " + checkBTType() + " (" + checkProcessActive(bluetoothActive) + ")",lastLine);
                 break;
             case 22:    // 2.Configuration ---> Display
-                displayShow(" CONFIG>", "  Change Frequency", "> Display", "  " + checkBTType() + " (" + checkProcessActive(bluetoothActive) + ")", "  Status",lastLine);
+                displayShow("  < CONFIG >", "  Change Frequency", "> Display", "  " + checkBTType() + " (" + checkProcessActive(bluetoothActive) + ")", "  Status",lastLine);
                 break;
             case 23:    // 2.Configuration ---> Bluetooth
-                displayShow(" CONFIG>", "  Display",  "> " + checkBTType() + " (" + checkProcessActive(bluetoothActive) + ")", "  Status", "  Notifications", lastLine);
+                displayShow("  < CONFIG >", "  Display",  "> " + checkBTType() + " (" + checkProcessActive(bluetoothActive) + ")", "  Status", "  Notifications", lastLine);
                 break;
             case 24:    // 2.Configuration ---> Status
-                displayShow(" CONFIG>", "  " + checkBTType() + " (" + checkProcessActive(bluetoothActive) + ")", "> Status","  Notifications", "  Reboot",lastLine);
+                displayShow("  < CONFIG >", "  " + checkBTType() + " (" + checkProcessActive(bluetoothActive) + ")", "> Status","  Notifications", "  Reboot",lastLine);
                 break;
             case 25:    // 2.Configuration ---> Notifications
-                displayShow(" CONFIG>", "  Status", "> Notifications", "  Reboot", "  Power Off",lastLine);
+                displayShow("  < CONFIG >", "  Status", "> Notifications", "  Reboot", "  Power Off",lastLine);
                 break;
             case 26:    // 2.Configuration ---> Reboot
-                displayShow(" CONFIG>", "  Notifications", "> Reboot", "  Power Off", "  Change Callsign",lastLine);
+                displayShow("  < CONFIG >", "  Notifications", "> Reboot", "  Power Off", "  Change Callsign",lastLine);
                 break;
             case 27:    // 2.Configuration ---> Power Off
-                displayShow(" CONFIG>", "  Reboot", "> Power Off", "  Change Callsign", "  Change Frequency",lastLine);
+                displayShow("  < CONFIG >", "  Reboot", "> Power Off", "  Change Callsign", "  Change Frequency",lastLine);
                 break;
 
 
             case 200:   // 2.Configuration ---> Change Callsign
-                displayShow(" CALLSIGN>", "","  Confirm Change?","","","<Back         Select>");
+                displayShow(" < CALLSIGN >", "","  Confirm Change?","","","<Back         Select>");
                 break;
 
             case 210:   // 2.Configuration ---> Change Frequency
                 switch (loraIndex) {
-                    case 0: freqChangeWarning = "      EU --> PL"; break;
+                    case 0: freqChangeWarning = "      <MY>EU --> PL"; break;
                     case 1: freqChangeWarning = "      PL --> UK"; break;
                     case 2: freqChangeWarning = "      UK --> US"; break;
-                    case 3: freqChangeWarning = "      US --> EU"; break;
+                    case 3: freqChangeWarning = "      US --> <MY>EU"; break;
                 }
-                displayShow("LORA FREQ>", "","   Confirm Change?", freqChangeWarning, "", "<Back         Select>");
+                displayShow(" < LORA FREQ >", "","   Confirm Change?", freqChangeWarning, "", "<Back         Select>");
                 break;
 
             case 220:   // 2.Configuration ---> Display ---> ECO Mode
-                displayShow(" DISPLAY>", "", "> ECO Mode    (" + checkProcessActive(displayEcoMode) + ")", "  Brightness  (" + screenBrightnessAsString(screenBrightness) + ")","",lastLine);
+                displayShow(" < DISPLAY >", "", "> ECO Mode    (" + checkProcessActive(displayEcoMode) + ")", "  Brightness  (" + screenBrightnessAsString(screenBrightness) + ")","",lastLine);
                 break;
 
             case 221:   // 2.Configuration ---> Display ---> Brightness
-                displayShow(" DISPLAY>", "", "  ECO Mode    (" + checkProcessActive(displayEcoMode) + ")", "> Brightness  (" + screenBrightnessAsString(screenBrightness) + ")","",lastLine);
+                displayShow(" < DISPLAY >", "", "  ECO Mode    (" + checkProcessActive(displayEcoMode) + ")", "> Brightness  (" + screenBrightnessAsString(screenBrightness) + ")","",lastLine);
                 break;
             case 2210:   // 2.Configuration ---> Display ---> Brightness: MIN
-                displayShow("BRIGHTNESS", "", "> Low", "  Mid","  Max",lastLine);
+                displayShow(" BRIGHTNESS", "", "> Low", "  Mid","  Max",lastLine);
                 break;
             case 2211:   // 2.Configuration ---> Display ---> Brightness: MID
-                displayShow("BRIGHTNESS", "", "  Low", "> Mid","  Max",lastLine);
+                displayShow(" BRIGHTNESS", "", "  Low", "> Mid","  Max",lastLine);
                 break;
             case 2212:   // 2.Configuration ---> Display ---> Brightness: MAX
-                displayShow("BRIGHTNESS", "", "  Low", "  Mid","> Max",lastLine);
+                displayShow(" BRIGHTNESS", "", "  Low", "  Mid","> Max",lastLine);
                 break;
 
             case 230:
                 if (bluetoothActive) {
                     bluetoothActive = false;
-                    displayShow("BLUETOOTH>", "", " Bluetooth --> OFF", 1000);
+                    displayShow(" BLUETOOTH>", "", " Bluetooth --> OFF", 1000);
                 } else {
                     bluetoothActive = true;
-                    displayShow("BLUETOOTH>", "", " Bluetooth --> ON", 1000);
+                    displayShow(" BLUETOOTH>", "", " Bluetooth --> ON", 1000);
                 }
                 menuDisplay = 23;
                 break;
 
             case 240:    // 2.Configuration ---> Status
-                displayShow(" STATUS>", "", "> Write","  Select","",lastLine);
+                displayShow(" < STATUS >", "", "> Write","  Select","",lastLine);
                 break;
             case 241:    // 2.Configuration ---> Status
-                displayShow(" STATUS>", "", "  Write","> Select","",lastLine);
+                displayShow(" < STATUS >", "", "  Write","> Select","",lastLine);
                 break;
 
             case 250:    // 2.Configuration ---> Notifications
-                displayShow(" NOTIFIC>", "> Turn Off Sound/Led","","","",lastLine);
+                displayShow(" < NOTIFIC >", "> Turn Off Sound/Led","","","",lastLine);
                 break;
 
             case 260:   // 2.Configuration ---> Reboot
                 if (keyDetected) {
-                    displayShow(" REBOOT?", "","Confirm Reboot...","","","<Back   Enter=Confirm");
+                    displayShow("  REBOOT?", "","Confirm Reboot...","","","<Back   Enter=Confirm");
                 } else {
-                    displayShow(" REBOOT?", "no Keyboard Detected"," Use RST Button to","Reboot Tracker","",lastLine);
+                    displayShow("  REBOOT?", "no Keyboard Detected"," Use RST Button to","Reboot Tracker","",lastLine);
                 }
                 break;
             case 270:   // 2.Configuration ---> Power Off
-                displayShow("POWER OFF?", "","Confirm Power Off...","","","<Back Enter/>=Confirm");
+                displayShow(" POWER OFF?", "","Confirm Power Off...","","","<Back Enter/>=Confirm");
                 break;
 
 //////////
             case 30:     // 3. Reports : Wx Report
-                displayShow(" REPORTS >","> 1.Wx Report", "  2.Hospital QTH", "  3.Police QTH", "  4.Fire Station QTH", lastLine);
+                displayShow("  < REPORTS >","> 1.Wx Report", "  2.Hospital QTH", "  3.Police QTH", "  4.Fire Station QTH", lastLine);
                 break;
             case 31:     // 3. Reports : Nearest Hospital
-                displayShow(" REPORTS >","  1.Wx Report", "> 2.Hospital QTH", "  3.Police QTH", "  4.Fire Station QTH", lastLine);
+                displayShow("  < REPORTS >","  1.Wx Report", "> 2.Hospital QTH", "  3.Police QTH", "  4.Fire Station QTH", lastLine);
                 break;
             case 32:     // 3. Reports : Nearest Police Station
-                displayShow(" REPORTS >","  1.Wx Report", "  2.Hospital QTH", "> 3.Police QTH", "  4.Fire Station QTH", lastLine);
+                displayShow("  < REPORTS >","  1.Wx Report", "  2.Hospital QTH", "> 3.Police QTH", "  4.Fire Station QTH", lastLine);
                 break;
             case 33:     // 3. Reports : Nearest Fire Station
-                displayShow(" REPORTS >","  1.Wx Report", "  2.Hospital QTH", "  3.Police QTH", "> 4.Fire Station QTH", lastLine);
+                displayShow("  < REPORTS >","  1.Wx Report", "  2.Hospital QTH", "  3.Police QTH", "> 4.Fire Station QTH", lastLine);
                 break;
 
             case 300:
@@ -464,10 +464,10 @@ namespace MENU_Utils {
 
 //////////
             case 40:    //4.Stations ---> Packet Decoder
-                displayShow(" STATIONS>", "", "> Packet Decoder", "  Near By Stations", "", "<Back");
+                displayShow("  < STATIONS >", "", "> Packet Decoder", "  Near By Stations", "", "<Back");
                 break;
             case 41:    //4.Stations ---> Near By Stations
-                displayShow(" STATIONS>", "", "  Packet Decoder", "> Near By Stations", "", "<Back");
+                displayShow("  < STATIONS >", "", "  Packet Decoder", "> Near By Stations", "", "<Back");
                 break;
 
             case 400:   //4.Stations ---> Packet Decoder
@@ -500,7 +500,7 @@ namespace MENU_Utils {
                 }
                 break;
             case 410:    //4.Stations ---> Near By Stations
-                displayShow(" NEAR BY>", STATION_Utils::getNearStation(0), STATION_Utils::getNearStation(1), STATION_Utils::getNearStation(2), STATION_Utils::getNearStation(3), "<Back");
+                displayShow(" < NEAR BY >", STATION_Utils::getNearStation(0), STATION_Utils::getNearStation(1), STATION_Utils::getNearStation(2), STATION_Utils::getNearStation(3), "<Back");
                 break;
 
 //////////
@@ -508,38 +508,38 @@ namespace MENU_Utils {
                 if (winlinkStatus == 5) {
                     menuDisplay = 5000;
                 } else {
-                    displayShow(" WINLINK>", "> Login" , "  Read SavedMails(" + String(MSG_Utils::getNumWLNKMails()) + ")", "  Delete SavedMails", "  Wnlk Comment (" + checkProcessActive(winlinkCommentState) + ")" , lastLine);
+                    displayShow(" < WINLINK >", "> Login" , "  Read SavedMails(" + String(MSG_Utils::getNumWLNKMails()) + ")", "  Delete SavedMails", "  Wnlk Comment (" + checkProcessActive(winlinkCommentState) + ")" , lastLine);
                 }
                 break;
             case 51:    // 5.Winlink
-                displayShow(" WINLINK>", "  Login" , "> Read SavedMails(" + String(MSG_Utils::getNumWLNKMails()) + ")", "  Delete SavedMails", "  Wnlk Comment (" + checkProcessActive(winlinkCommentState) + ")" , lastLine);
+                displayShow(" < WINLINK >", "  Login" , "> Read SavedMails(" + String(MSG_Utils::getNumWLNKMails()) + ")", "  Delete SavedMails", "  Wnlk Comment (" + checkProcessActive(winlinkCommentState) + ")" , lastLine);
                 break;
             case 52:    // 5.Winlink
-                displayShow(" WINLINK>", "  Login" , "  Read SavedMails(" + String(MSG_Utils::getNumWLNKMails()) + ")", "> Delete SavedMails", "  Wnlk Comment (" + checkProcessActive(winlinkCommentState) + ")" , lastLine);
+                displayShow(" < WINLINK >", "  Login" , "  Read SavedMails(" + String(MSG_Utils::getNumWLNKMails()) + ")", "> Delete SavedMails", "  Wnlk Comment (" + checkProcessActive(winlinkCommentState) + ")" , lastLine);
                 break;
             case 53:    // 5.Winlink
-                displayShow(" WINLINK>", "  Login" , "  Read SavedMails(" + String(MSG_Utils::getNumWLNKMails()) + ")", "  Delete SavedMails", "> Wnlk Comment (" + checkProcessActive(winlinkCommentState) + ")" , lastLine);
+                displayShow(" < WINLINK >", "  Login" , "  Read SavedMails(" + String(MSG_Utils::getNumWLNKMails()) + ")", "  Delete SavedMails", "> Wnlk Comment (" + checkProcessActive(winlinkCommentState) + ")" , lastLine);
                 break;
 
             case 500:    // 5.Winlink ---> Login
-                displayShow(" WINLINK>", "" , "Login Initiation ...", "Challenge -> waiting", "" , "");
+                displayShow(" < WINLINK >", "" , "Login Initiation ...", "Challenge -> waiting", "" , "");
                 break;
             case 501:    // 5.Winlink ---> Login
-                displayShow(" WINLINK>", "" , "Login Initiation ...", "Challenge -> sent", "" , "");
+                displayShow(" < WINLINK >", "" , "Login Initiation ...", "Challenge -> sent", "" , "");
                 break;
             case 502:    // 5.Winlink ---> Login
-                displayShow(" WINLINK>", "" , "Login Initiation ...", "Challenge -> ack ...", "" , "");
+                displayShow(" < WINLINK >", "" , "Login Initiation ...", "Challenge -> ack ...", "" , "");
                 break;
 
             case 5000:   // WINLINK: List Pend. Mail //
-                displayShow("WLNK MENU>", "  Write Mail" , "> List Pend. Mails", "  Downloaded Mails", "  Read Mail    (R#)", lastLine);
+                displayShow("< WLNK MENU >", "  Write Mail" , "> List Pend. Mails", "  Downloaded Mails", "  Read Mail    (R#)", lastLine);
                 break;
 
             case 5010:    // WINLINK: Downloaded Mails //
-                displayShow("WLNK MENU>", "  List Pend. Mails", "> Downloaded Mails", "  Read Mail    (R#)", "  Reply Mail   (Y#)", lastLine);
+                displayShow("< WLNK MENU >", "  List Pend. Mails", "> Downloaded Mails", "  Read Mail    (R#)", "  Reply Mail   (Y#)", lastLine);
                 break;
             case 50100:    // WINLINK: Downloaded Mails //
-                displayShow(" WINLINK>", "" , "> Read SavedMails(" + String(MSG_Utils::getNumWLNKMails()) + ")", "  Delete SavedMails", "" , lastLine);
+                displayShow(" < WINLINK >", "" , "> Read SavedMails(" + String(MSG_Utils::getNumWLNKMails()) + ")", "  Delete SavedMails", "" , lastLine);
                 break;
             case 50101:    // WINLINK: Downloaded Mails //
                 {
@@ -547,12 +547,12 @@ namespace MENU_Utils {
 
                     #ifdef HAS_TFT
                         #if defined(HELTEC_WIRELESS_TRACKER)
-                            displayShow("WLNK MAIL>", mailText, "                 Next=Down", "", "", "");
+                            displayShow("<WLNK MAIL>", mailText, "                 Next=Down", "", "", "");
                         #else   // T-Deck
-                            displayShow("WLNK MAIL>", mailText, "             Next=Down", "", "", "");
+                            displayShow("<WLNK MAIL>", mailText, "             Next=Down", "", "", "");
                         #endif
                     #else
-                        displayShow("WLNK MAIL>", "", mailText, "", "", "           Next=Down");
+                        displayShow("<WLNK MAIL>", "", mailText, "", "", "           Next=Down");
                     #endif
 
                 }
@@ -681,40 +681,40 @@ namespace MENU_Utils {
 
 //////////
             case 60:    // 6. Extras ---> Send Email with GPS info
-                displayShow(" EXTRAS>", "  Flashlight    (" + checkProcessActive(flashlight) + ")", "> Send Email(GPS)", "  Digipeater    (" + checkProcessActive(digipeaterActive) + ")", "  S.O.S.        (" + checkProcessActive(sosActive) + ")", lastLine);
+                displayShow(" < EXTRAS >", "  Flashlight    (" + checkProcessActive(flashlight) + ")", "> Send Email(GPS)", "  Digipeater    (" + checkProcessActive(digipeaterActive) + ")", "  S.O.S.        (" + checkProcessActive(sosActive) + ")", lastLine);
                 break;
             case 61:    // 6. Extras ---> Digipeater
-                displayShow(" EXTRAS>", "  Send Email(GPS)", "> Digipeater    (" + checkProcessActive(digipeaterActive) + ")", "  S.O.S.        (" + checkProcessActive(sosActive) + ")", "  Beacon(GPS)+Comment", lastLine);
+                displayShow(" < EXTRAS >", "  Send Email(GPS)", "> Digipeater    (" + checkProcessActive(digipeaterActive) + ")", "  S.O.S.        (" + checkProcessActive(sosActive) + ")", "  Beacon(GPS)+Comment", lastLine);
                 break;
             case 62:    // 6. Extras ---> S.O.S.
-                displayShow(" EXTRAS>", "  Digipeater    (" + checkProcessActive(digipeaterActive) + ")", "> S.O.S.        (" + checkProcessActive(sosActive) + ")", "  Beacon(GPS)+Comment", "  Flashlight    (" + checkProcessActive(flashlight) + ")", lastLine);
+                displayShow(" < EXTRAS >", "  Digipeater    (" + checkProcessActive(digipeaterActive) + ")", "> S.O.S.        (" + checkProcessActive(sosActive) + ")", "  Beacon(GPS)+Comment", "  Flashlight    (" + checkProcessActive(flashlight) + ")", lastLine);
                 break;
             case 63:    // 6. Extras ---> Beacon(GPS) + Comment
-                displayShow(" EXTRAS>", "  S.O.S.        (" + checkProcessActive(sosActive) + ")", "> Beacon(GPS)+Comment", "  Flashlight    (" + checkProcessActive(flashlight) + ")", "  Send Email(GPS)", lastLine);
+                displayShow(" < EXTRAS >", "  S.O.S.        (" + checkProcessActive(sosActive) + ")", "> Beacon(GPS)+Comment", "  Flashlight    (" + checkProcessActive(flashlight) + ")", "  Send Email(GPS)", lastLine);
                 break;
             case 64:    // 6. Extras ---> Flashlight
-                displayShow(" EXTRAS>", "  Beacon(GPS)+Comment", "> Flashlight    (" + checkProcessActive(flashlight) + ")", "  Send Email(GPS)", "  Digipeater    (" + checkProcessActive(digipeaterActive) + ")", lastLine);
+                displayShow(" < EXTRAS >", "  Beacon(GPS)+Comment", "> Flashlight    (" + checkProcessActive(flashlight) + ")", "  Send Email(GPS)", "  Digipeater    (" + checkProcessActive(digipeaterActive) + ")", lastLine);
                 break;
 
             case 630:
                 if (keyDetected) {
                     if (messageText.length() <= 67) {
                         String lengthStr = (messageText.length() < 10) ? "0" + String(messageText.length()) : String(messageText.length());
-                        displayShow(" COMMENT>", "Send this Comment in", "the next GPS Beacon :", messageText, "", "<Back   (" + lengthStr + ")   Enter>");
+                        displayShow(" < COMMENT >", "Send this Comment in", "the next GPS Beacon :", messageText, "", "<Back   (" + lengthStr + ")   Enter>");
                     } else {
-                        displayShow(" COMMENT>", "Comment is too long! ", "Comment too long:" + messageText, "", "", "<Back   (" + String(messageText.length()) + ")>");
+                        displayShow(" < COMMENT >", "Comment is too long! ", "Comment too long:" + messageText, "", "", "<Back   (" + String(messageText.length()) + ")>");
                     }
                 } else {
-                    displayShow(" COMMENT>", "No Keyboard Detected", "", "", "", lastLine);
+                    displayShow(" < COMMENT >", "No Keyboard Detected", "", "", "", lastLine);
                 }
                 break;
 
 //////////
             case 9000:  //  9. multiPress Menu ---> Turn ON WiFi AP
-                displayShow(" CONFIG>", "> Turn Tracker Off","  Config. WiFi AP",  "","",lastLine);
+                displayShow("  < CONFIG >", "> Turn Tracker Off","  Config. WiFi AP",  "","",lastLine);
                 break;
             case 9001:  //  9. multiPress Menu
-                displayShow(" CONFIG>", "  Turn Tracker Off","> Config. WiFi AP",  "","",lastLine);
+                displayShow("  < CONFIG >", "  Turn Tracker Off","> Config. WiFi AP",  "","",lastLine);
                 break;
 
 
