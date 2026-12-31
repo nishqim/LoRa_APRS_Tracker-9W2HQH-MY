@@ -1,4 +1,4 @@
-/* Mod by Haqim - 9W2HQH (v1.2)
+/* Mod by Haqim - 9W2HQH (v1.3)
  *
  * This file is part of LoRa APRS iGate.
  *
