@@ -1,4 +1,4 @@
-/* Mod by Haqim - 9W2HQH (v1.4.1)
+/* Mod by Haqim - 9W2HQH (v1.4.2)
  *
  * This file is part of LoRa APRS Tracker.
  *
@@ -133,7 +133,7 @@ namespace LoRa_Utils {
 
         String loraCountryFreq;
         switch (loraIndex) {
-            case 0: loraCountryFreq = "EU/WORLD"; break;
+            case 0: loraCountryFreq = "MY"; break;
             case 1: loraCountryFreq = "POLAND"; break;
             case 2: loraCountryFreq = "UK"; break;
             case 3: loraCountryFreq = "US"; break;
@@ -250,7 +250,7 @@ namespace LoRa_Utils {
     void showCadNotice() {
         if (cadNoticeShown) return;
         cadNoticeShown = true;
-        displayShow("<<< CAD >>>", "Waiting for", "free channel...", 0);
+        displayShow("<<< CAD >>>", "      Waiting for", "    free channel...", 0);
     }
 
     void waitForDIFS() {

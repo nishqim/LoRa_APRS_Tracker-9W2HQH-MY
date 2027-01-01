@@ -1,4 +1,4 @@
-/* Mod by Haqim - 9W2HQH (v1.4.1)
+/* Mod by Haqim - 9W2HQH (v1.4.2)
  *
  * This file is part of LoRa APRS Tracker.
  *
@@ -86,9 +86,9 @@ bool        showHumanHeading        = false;
 namespace KEYBOARD_Utils {
 
     void upArrow() {
-        if (menuDisplay >= 1 && menuDisplay <= 6) {
+        if (menuDisplay >= 1 && menuDisplay <= 7) {
             menuDisplay--;
-            if (menuDisplay < 1) menuDisplay = 6;
+            if (menuDisplay < 1) menuDisplay = 7;
         } else if (menuDisplay >= 10 && menuDisplay <= 13) {
             menuDisplay--;
             if (menuDisplay < 10) menuDisplay = 13;
@@ -160,9 +160,9 @@ namespace KEYBOARD_Utils {
                 displayState = true;
             }
         }
-        if (menuDisplay >= 1 && menuDisplay <= 6) {
+        if (menuDisplay >= 1 && menuDisplay <= 7) {
             menuDisplay++;
-            if (menuDisplay > 6) menuDisplay = 1;
+            if (menuDisplay > 7) menuDisplay = 1;
         }
         else if (menuDisplay >= 10 && menuDisplay <= 13) {
             menuDisplay++;
@@ -329,7 +329,7 @@ namespace KEYBOARD_Utils {
             STATION_Utils::saveIndex(0, myBeaconsIndex);
             sendStartTelemetry = true;
             if (menuDisplay == 200) menuDisplay = 20;
-        } else if ((menuDisplay >= 1 && menuDisplay <= 6) || (menuDisplay >= 11 &&menuDisplay <= 13) || (menuDisplay >= 20 && menuDisplay <= 27) || (menuDisplay >= 40 && menuDisplay <= 41)) {
+        } else if ((menuDisplay >= 1 && menuDisplay <= 7) || (menuDisplay >= 11 &&menuDisplay <= 13) || (menuDisplay >= 20 && menuDisplay <= 27) || (menuDisplay >= 40 && menuDisplay <= 41)) {
             menuDisplay = menuDisplay * 10;
         } else if (menuDisplay == 10) {
             MSG_Utils::loadMessagesFromMemory(0);

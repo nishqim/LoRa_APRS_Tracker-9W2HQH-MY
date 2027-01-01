@@ -1,4 +1,4 @@
-/* Mod by Haqim - 9W2HQH (v1.4.1)
+/* Mod by Haqim - 9W2HQH (v1.4.2)
  *
  * This file is part of LoRa APRS Tracker.
  *
@@ -127,6 +127,22 @@ namespace MENU_Utils {
         return String(buffer);
     }
 
+String calcGridSquare(double lat, double lon) {
+    if (lat < -90.0 || lat > 90.0 || lon < -180.0 || lon > 180.0) return "------";
+    lon += 180.0;
+    lat += 90.0;
+
+    char grid[7];
+    grid[0] = 'A' + (int)(lon / 20.0);
+    grid[1] = 'A' + (int)(lat / 10.0);
+    grid[2] = '0' + (int)(fmod(lon, 20.0) / 2.0);
+    grid[3] = '0' + (int)(fmod(lat, 10.0) / 1.0);
+    grid[4] = 'a' + (int)(fmod(lon, 2.0) / (2.0 / 24.0));
+    grid[5] = 'a' + (int)(fmod(lat, 1.0) / (1.0 / 24.0));
+    grid[6] = '\0';
+    return String(grid);
+}
+
     void showOnScreen() {
         String lastLine;
         uint32_t lastMenuTime = millis() - menuTime;
@@ -167,9 +183,9 @@ namespace MENU_Utils {
         #endif
 
         switch (menuDisplay) { // Graphic Menu is in here!!!!
-            case 1:     // 1. Messages
-                        displayShow("  << MENU >>"," 6.Extras", "> 1.Messages", " 2.Configuration", " 3.Reports", lastLine);
-                break;
+            case 1:  // 1. Messages
+    displayShow("  << MENU >>", " 7.Where Am I?", "> 1.Messages", " 2.Configuration", " 3.Reports", lastLine);
+    break;
             case 2:     // 2. Configuration
                         displayShow("  << MENU >>", " 1.Messages", "> 2.Configuration", " 3.Reports", " 4.Stations", lastLine);
                 break;
@@ -180,11 +196,34 @@ namespace MENU_Utils {
                         displayShow("  << MENU >>", " 3.Reports", "> 4.Stations", " 5.Winlink/Mail", " 6.Extras", lastLine);
                 break;
             case 5:     //5. Winlink
-                        displayShow("  << MENU >>", " 4.Stations", "> 5.Winlink/Mail", " 6.Extras", " 1.Messages", lastLine);
+                        displayShow("  << MENU >>", " 4.Stations", "> 5.Winlink/Mail", " 6.Extras", " 7.Where Am I?", lastLine);
                 break;
-            case 6:     //6. Extras
-                        displayShow("  << MENU >>", " 5.Winlink/Mail", "> 6.Extras", " 1.Messages", " 2.Configuration", lastLine);
-                break;
+            case 6:  // 6. Extras
+    displayShow("  << MENU >>", " 5.Winlink/Mail", "> 6.Extras", " 7.Where Am I?", "1.Messages", lastLine);
+    break;
+case 7:  // 7. Where Am I?
+    displayShow("  << MENU >>", " 6.Extras", "> 7.Where Am I?", " 1.Messages", " 2.Configuration", lastLine);
+    break;
+            case 70: {  // 7. Where Am I? Screen
+            String grid = "NO FIX";
+            String latLine = "Lat: --";
+            String lonLine = "Lon: --";
+            String infoLine = "9W2HQH | Alt: --";
+
+            if (gps.location.isValid()) {
+                double lat = gps.location.lat();
+                double lon = gps.location.lng();
+                grid = calcGridSquare(lat, lon);
+                latLine = "Lat: " + String(lat, 5);
+                lonLine = "Lon: " + String(lon, 5);
+            }
+            if (gps.altitude.isValid()) {
+                infoLine = "9W2HQH | " + String(gps.altitude.meters(), 0) + "m";
+            }
+            displayShow(".  WHERE AM I?", "Grid: " + grid, latLine, lonLine, infoLine, lastLine);
+            break;
+        }
+
 
 //////////
             case 10:    // 1.Messages ---> Messages Read
@@ -197,9 +236,9 @@ namespace MENU_Utils {
 
                     #ifdef HAS_TFT
                         #if defined(HELTEC_WIRELESS_TRACKER)
-                            displayShow(" < MSG APRS >", "From --> " + msgSender, msgText, "             Next=Down", "", "");
+                            displayShow("  < MSG APRS >", "From --> " + msgSender, msgText, "             Next=Down", "", "");
                         #else   // T-Deck
-                            displayShow(" < MSG APRS >", "From --> " + msgSender, msgText, "             Next=Down", "", "");
+                            displayShow("  < MSG APRS >", "From --> " + msgSender, msgText, "             Next=Down", "", "");
                         #endif
                     #else
                         displayShow(" < MSG APRS >", "From --> " + msgSender, msgText, "             Next=Down", "", "");
@@ -366,7 +405,7 @@ namespace MENU_Utils {
 
 //////////
             case 20:    // 2.Configuration ---> Callsign
-                displayShow("   < CONFIG >", "  Power Off", "> Change Callsign ", "  Change Frequency", "  Display",lastLine);
+                displayShow("  < CONFIG >", "  Power Off", "> Change Callsign ", "  Change Frequency", "  Display",lastLine);
                 break;
             case 21:    // 2.Configuration ---> Change Freq
                 displayShow("  < CONFIG >", "  Change Callsign ", "> Change Frequency", "  Display", "  " + checkBTType() + " (" + checkProcessActive(bluetoothActive) + ")",lastLine);
@@ -760,7 +799,7 @@ namespace MENU_Utils {
                         thirdRowMainMenu = String(Utils::getMaidenheadLocator(gps.location.lat(), gps.location.lng(), 8));
                         thirdRowMainMenu += " LoRa[";
                         switch (loraIndex) {
-                            case 0: thirdRowMainMenu += "Eu]"; break;
+                            case 0: thirdRowMainMenu += "MY]"; break;
                             case 1: thirdRowMainMenu += "PL]"; break;
                             case 2: thirdRowMainMenu += "UK]"; break;
                             case 3: thirdRowMainMenu += "US]"; break;

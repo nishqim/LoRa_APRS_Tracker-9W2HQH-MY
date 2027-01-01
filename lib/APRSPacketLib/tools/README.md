@@ -11,7 +11,7 @@ uv pip install --python tools/.venv/bin/python aprslib
 
 Generates `test/common/aprs_vectors.h` — committed test vectors for
 the compressed-position (Base91) format, derived from APRS Protocol
-Reference v1.4.1 §9. The header contains:
+Reference v1.4.2 §9. The header contains:
 
 - `kCourseVectors` / `kSpeedVectors` — single-byte (encoded, expected
   decode) pairs for the c/s slot.

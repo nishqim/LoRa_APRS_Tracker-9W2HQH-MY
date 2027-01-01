@@ -1,4 +1,4 @@
-/* Mod by Haqim - 9W2HQH (v1.4.1)
+/* Mod by Haqim - 9W2HQH (v1.4.2)
  *
  * This file is part of LoRa APRS Tracker.
  *
