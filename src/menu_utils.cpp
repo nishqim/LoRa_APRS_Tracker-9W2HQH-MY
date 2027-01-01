@@ -204,11 +204,12 @@ String calcGridSquare(double lat, double lon) {
 case 7:  // 7. Where Am I?
     displayShow("  << MENU >>", " 6.Extras", "> 7.Where Am I?", " 1.Messages", " 2.Configuration", lastLine);
     break;
-            case 70: {  // 7. Where Am I? Screen
+                            case 70: {  // 7. Where Am I? Screen
             String grid = "NO FIX";
             String latLine = "Lat: --";
             String lonLine = "Lon: --";
-            String infoLine = "9W2HQH | Alt: --";
+            String myCallsign = currentBeacon->callsign;
+            String infoLine = myCallsign + " | Alt:-- | ITU54 CQ28";
 
             if (gps.location.isValid()) {
                 double lat = gps.location.lat();
@@ -218,11 +219,12 @@ case 7:  // 7. Where Am I?
                 lonLine = "Lon: " + String(lon, 5);
             }
             if (gps.altitude.isValid()) {
-                infoLine = "9W2HQH | " + String(gps.altitude.meters(), 0) + "m";
+                infoLine = myCallsign + " | " + String(gps.altitude.meters(), 0) + "m | ITU54 CQ28";
             }
             displayShow(".  WHERE AM I?", "Grid: " + grid, latLine, lonLine, infoLine, lastLine);
             break;
         }
+
 
 
 //////////
